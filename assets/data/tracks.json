@@ -1,5 +1,27 @@
 [
   {
+    "id": "le-magasin-des-mirages",
+    "title": "Le Magasin Des Mirages",
+    "artist": "DPT",
+    "releaseDate": "",
+    "type": "Single",
+    "cover": "assets/img/covers/le-magasin-des-mirages.jpg?v=mxt6tpt9",
+    "mainLink": "https://ditto.fm/le-magasin-des-mirages",
+    "platforms": {
+      "spotify": "https://open.spotify.com/track/6kXWg2TS7w6SaReycaXjjg",
+      "appleMusic": "",
+      "youtube": "https://www.youtube.com/watch?v=NnkB9sCA4Xo",
+      "deezer": "https://www.deezer.com/track/4364542551",
+      "tidal": "https://www.tidal.com/track/572231167",
+      "soundcloud": "https://soundcloud.com/dpt-scmusic/le-magasin-des-mirages",
+      "amazonMusic": "https://music.amazon.com/tracks/B0HNWR83MQ/",
+      "anghami": "https://play.anghami.com/song/1309299465",
+      "youtubeMusic": "https://music.youtube.com/watch?v=NnkB9sCA4Xo",
+      "kkbox": "https://www.kkbox.com/tw/tc/song/TX9yXjp3AIGG0wMtOO",
+      "iheart": "https://www.iheart.com/artist/52612351/songs/442126883/"
+    }
+  },
+  {
     "id": "personne-ne-dort",
     "title": "Personne Ne Dort",
     "artist": "DPT",
