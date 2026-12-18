@@ -1,5 +1,27 @@
 [
   {
+    "id": "personne-ne-dort",
+    "title": "Personne Ne Dort",
+    "artist": "DPT",
+    "releaseDate": "",
+    "type": "Single",
+    "cover": "assets/img/covers/personne-ne-dort.jpg?v=mxt6t2a4",
+    "mainLink": "https://ditto.fm/personne-ne-dort",
+    "platforms": {
+      "spotify": "https://open.spotify.com/track/6K3SwRIXhVgzgqx0fcxHli",
+      "appleMusic": "",
+      "youtube": "https://www.youtube.com/watch?v=oef7-VrZq_s",
+      "deezer": "https://www.deezer.com/track/4371906031",
+      "tidal": "https://www.tidal.com/track/573191091",
+      "soundcloud": "https://soundcloud.com/dpt-scmusic/personne-ne-dort",
+      "amazonMusic": "https://music.amazon.com/tracks/B0HPC2SDP7/",
+      "anghami": "https://play.anghami.com/song/1310020724",
+      "youtubeMusic": "https://music.youtube.com/watch?v=oef7-VrZq_s",
+      "kkbox": "https://www.kkbox.com/tw/tc/song/OlWTmh3IS497banX6S",
+      "iheart": "https://www.iheart.com/artist/52612351/songs/442979477/"
+    }
+  },
+  {
     "id": "sous-la-surface-du-bruit",
     "title": "Sous la surface du bruit",
     "artist": "DPT",
