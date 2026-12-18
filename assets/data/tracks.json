@@ -41,26 +41,6 @@
     }
   },
   {
-    "id": "le-magasin-des-mirages",
-    "title": "Le Magasin Des Mirages",
-    "artist": "DPT",
-    "releaseDate": "",
-    "type": "Single",
-    "cover": "assets/img/covers/le-magasin-des-mirages.jpg?v=mvpbdxz5",
-    "mainLink": "https://ditto.fm/le-magasin-des-mirages",
-    "platforms": {
-      "spotify": "",
-      "appleMusic": "",
-      "youtube": "",
-      "deezer": "",
-      "tidal": "",
-      "soundcloud": "",
-      "amazonMusic": "",
-      "anghami": "",
-      "youtubeMusic": ""
-    }
-  },
-  {
     "id": "ou-est-tu",
     "title": "ou est tu ?",
     "artist": "DPT",
