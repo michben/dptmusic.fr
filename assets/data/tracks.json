@@ -21,26 +21,6 @@
     }
   },
   {
-    "id": "personne-ne-dort",
-    "title": "Personne Ne Dort",
-    "artist": "DPT",
-    "releaseDate": "",
-    "type": "Single",
-    "cover": "assets/img/covers/personne-ne-dort.jpg?v=mvpbebze",
-    "mainLink": "https://ditto.fm/personne-ne-dort",
-    "platforms": {
-      "spotify": "",
-      "appleMusic": "",
-      "youtube": "",
-      "deezer": "",
-      "tidal": "",
-      "soundcloud": "",
-      "amazonMusic": "",
-      "anghami": "",
-      "youtubeMusic": ""
-    }
-  },
-  {
     "id": "ou-est-tu",
     "title": "ou est tu ?",
     "artist": "DPT",
