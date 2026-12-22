@@ -1,10 +1,10 @@
 {
-  "requestId": "mxyrpry3-ou9j3e",
-  "url": "https://ditto.fm/vingt-horizons",
+  "requestId": "mxyrqhzv-dayh3h",
+  "url": "https://ditto.fm/100eur",
   "status": "ok",
-  "message": "« vingt-horizons » a été ajoutée avec 8 plateformes.",
-  "trackId": "vingt-horizons",
-  "title": "vingt-horizons",
+  "message": "« 100€ » a été ajoutée avec 8 plateformes.",
+  "trackId": "100",
+  "title": "100€",
   "platforms": [
     "spotify",
     "youtube",
@@ -15,5 +15,5 @@
     "youtubeMusic",
     "iheart"
   ],
-  "finishedAt": "2026-12-22T13:57:28.320Z"
+  "finishedAt": "2026-12-22T13:57:57.020Z"
 }

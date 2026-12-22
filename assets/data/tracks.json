@@ -1,5 +1,25 @@
 [
   {
+    "id": "100",
+    "title": "100€",
+    "artist": "DPT",
+    "releaseDate": "",
+    "type": "Single",
+    "cover": "assets/img/covers/100.jpg?v=mxyrqsnw",
+    "mainLink": "https://ditto.fm/100eur",
+    "platforms": {
+      "spotify": "https://open.spotify.com/track/5CnyMGbWEEUHnnUbMM6mUh",
+      "appleMusic": "",
+      "youtube": "https://www.youtube.com/watch?v=SSi2RfYT_N4",
+      "deezer": "https://www.deezer.com/track/4473444412",
+      "soundcloud": "https://soundcloud.com/dpt-scmusic/100eur",
+      "amazonMusic": "https://music.amazon.com/tracks/B0HVP2GRH7/",
+      "anghami": "https://play.anghami.com/song/1318720399",
+      "youtubeMusic": "https://music.youtube.com/watch?v=SSi2RfYT_N4",
+      "iheart": "https://www.iheart.com/artist/52612351/songs/454688841/"
+    }
+  },
+  {
     "id": "vingt-horizons",
     "title": "vingt-horizons",
     "artist": "DPT",
