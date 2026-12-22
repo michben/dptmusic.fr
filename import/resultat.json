@@ -1,21 +1,19 @@
 {
-  "requestId": "mxt6tc3v-ysklod",
-  "url": "https://ditto.fm/le-magasin-des-mirages",
+  "requestId": "mxyrpry3-ou9j3e",
+  "url": "https://ditto.fm/vingt-horizons",
   "status": "ok",
-  "message": "« Le Magasin Des Mirages » a été ajoutée avec 10 plateformes.",
-  "trackId": "le-magasin-des-mirages",
-  "title": "Le Magasin Des Mirages",
+  "message": "« vingt-horizons » a été ajoutée avec 8 plateformes.",
+  "trackId": "vingt-horizons",
+  "title": "vingt-horizons",
   "platforms": [
     "spotify",
     "youtube",
     "deezer",
-    "tidal",
     "soundcloud",
     "amazonMusic",
     "anghami",
     "youtubeMusic",
-    "kkbox",
     "iheart"
   ],
-  "finishedAt": "2026-12-18T16:13:30.486Z"
+  "finishedAt": "2026-12-22T13:57:28.320Z"
 }

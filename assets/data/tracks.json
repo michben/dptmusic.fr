@@ -1,5 +1,25 @@
 [
   {
+    "id": "vingt-horizons",
+    "title": "vingt-horizons",
+    "artist": "DPT",
+    "releaseDate": "",
+    "type": "Single",
+    "cover": "assets/img/covers/vingt-horizons.jpg?v=mxyrq6in",
+    "mainLink": "https://ditto.fm/vingt-horizons",
+    "platforms": {
+      "spotify": "https://open.spotify.com/track/4L8bIuRyvvSnVAp39fL3tG",
+      "appleMusic": "",
+      "youtube": "https://www.youtube.com/watch?v=gd7WBjHGW6o",
+      "deezer": "https://www.deezer.com/track/4473447742",
+      "soundcloud": "https://soundcloud.com/dpt-scmusic/vingt-horizons",
+      "amazonMusic": "https://music.amazon.com/tracks/B0HVPBVJFL/",
+      "anghami": "https://play.anghami.com/song/1318726483",
+      "youtubeMusic": "https://music.youtube.com/watch?v=gd7WBjHGW6o",
+      "iheart": "https://www.iheart.com/artist/52612351/songs/454693346/"
+    }
+  },
+  {
     "id": "le-magasin-des-mirages",
     "title": "Le Magasin Des Mirages",
     "artist": "DPT",
