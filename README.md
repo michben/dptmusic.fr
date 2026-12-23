@@ -58,6 +58,8 @@ Une interface d’administration est disponible à l’adresse **https://dptmusi
 - changer la **photo officielle**, le **logo**, une **photo dédiée à la page « À propos »** (facultative) et l’**icône du site** (onglet du navigateur, écran d’accueil des téléphones) — onglet « Images » ;
 - modifier le lien **Écouter**, l’**e-mail**, **Formspree** et les **réseaux sociaux** (onglet « Liens et contact »).
 
+En haut de l’admin, l’encadré **« À compléter »** rappelle ce qui est encore vide (mentions légales, biographie, slogan, réseaux sociaux, formulaire de contact) avec un bouton **Remplir** qui ouvre le bon onglet. Il disparaît quand tout est rempli. Le bouton **Voir le site** ouvre le site dans un nouvel onglet. Sur téléphone, les onglets passent sur deux lignes.
+
 Dans les textes, une **ligne vide sépare deux paragraphes**, et un champ laissé vide masque le bloc correspondant sur le site.
 
 La pochette envoyée est automatiquement recadrée en carré, redimensionnée en 800 × 800 px et compressée. Chaque enregistrement crée une modification (commit) dans le dépôt GitHub, et le site se met à jour tout seul en 1 à 2 minutes.
@@ -236,7 +238,15 @@ Avant d’ajouter une image, compressez-la avec https://squoosh.app (gratuit, da
 
 ### Après une modification du code (CSS ou JavaScript)
 
-Les pages chargent `style.css`, `main.js`, `admin.js`… avec un numéro de version (`?v=6`). Si vous modifiez l’un de ces fichiers, augmentez ce numéro dans les pages HTML (`?v=7`) : sinon les navigateurs peuvent garder l’ancienne version en mémoire et les nouveaux boutons ne répondent pas.
+Les pages chargent `style.css`, `main.js`, `admin.js`… avec un numéro de version (`?v=7`, y compris `votes.css` et `votes.js`). Si vous modifiez l’un de ces fichiers, augmentez ce numéro dans les pages HTML (`?v=8`) : sinon les navigateurs peuvent garder l’ancienne version en mémoire et les nouveaux boutons ne répondent pas.
+
+### Affichage des morceaux
+
+- Sur la pochette, seule l’étiquette **« À venir »** apparaît (pour ne pas cacher le visuel). Le type (Single, EP…) et l’année s’affichent sous le titre.
+- Le gros bouton **Écouter** mène au lien principal (ditto.fm). Les liens directs (Spotify, YouTube, Deezer, Anghami, iHeartRadio…) sont rangés sous **« Choisir une plateforme »**, replié par défaut.
+- Sur téléphone, la page Musique affiche les morceaux en liste (pochette à gauche) pour parcourir la discographie plus vite.
+- Le lien **Vote** du menu et du pied de page est masqué tant qu’aucun vote n’est publié (`duels.json` vide). La page reste accessible à son adresse.
+- Sur la page Contact, le bloc des réseaux sociaux n’apparaît que si au moins un réseau est renseigné.
 
 ### Changer les couleurs
 

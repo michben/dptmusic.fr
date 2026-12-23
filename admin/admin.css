@@ -32,7 +32,13 @@
   margin-bottom: 1.5rem;
 }
 .admin-top h1 { margin: 0; }
-.admin-tabs { display: flex; gap: .5rem; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Sur téléphone, les onglets passent sur deux lignes au lieu de sortir de l’écran. */
+@media (max-width: 640px) {
+  .admin-top { display: block; }
+  .admin-top h1 { margin-bottom: 1rem; }
+  .admin-tabs .filter-btn { flex: 1 1 auto; }
+}
 .admin-tabs [aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 
 .admin-flash {
@@ -151,3 +157,12 @@ code { padding: .1rem .35rem; background: var(--bg-raised); border-radius: 4px; 
 .version-field:first-of-type { border-top: 0; padding-top: .25rem; }
 .version-field h3 { margin: 0; font-size: 1.1rem; }
 .version-field audio { width: 100%; }
+
+/* « À compléter » : rappel des éléments encore vides. */
+.admin-todo { margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-color: rgba(255, 77, 46, .45); }
+.admin-todo summary { cursor: pointer; font-weight: 700; }
+.admin-todo ul { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.admin-todo li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+@media (max-width: 640px) {
+  .admin-header-actions .admin-badge { display: none; }
+}

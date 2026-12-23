@@ -709,3 +709,50 @@ blockquote.signature {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* --- Ergonomie (audit de décembre 2026) ---------------------------------- */
+
+/* Plateformes d'écoute repliées sous « Choisir une plateforme ». */
+.platforms-box { border-top: 1px solid var(--line); padding-top: .5rem; }
+.platforms-box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.platforms-box summary::-webkit-details-marker { display: none; }
+.platforms-box summary::after { content: "+"; font-size: 1.25rem; line-height: 1; transition: transform .2s var(--ease); }
+.platforms-box[open] summary::after { transform: rotate(45deg); }
+.platforms-box summary:hover,
+.platforms-box[open] summary { color: var(--text); }
+.platforms-box .platforms { padding: .25rem 0 .25rem; }
+
+/* Pied de page : liens plus faciles à toucher sur mobile. */
+.footer-links { gap: .25rem 1rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Contact : les sujets passent l'un sous l'autre sur petit écran. */
+@media (max-width: 560px) {
+  .contact-topics li { flex-direction: column; gap: .15rem; }
+  .contact-topics strong { min-width: 0; }
+}
+
+/* Page Musique sur téléphone : cartes en liste (pochette à gauche),
+   pour parcourir la discographie sans faire défiler des écrans entiers. */
+@media (max-width: 560px) {
+  [data-discography] .track-card {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    align-items: start;
+  }
+  [data-discography] .track-cover { margin: .9rem 0 0 .9rem; border-radius: 10px; }
+  [data-discography] .track-cover .track-status { top: auto; bottom: .35rem; right: .35rem; left: .35rem; justify-content: center; padding: .2rem .3rem; font-size: .6rem; }
+  [data-discography] .track-body { padding: .9rem; gap: .7rem; }
+  [data-discography] .track-title { font-size: 1.1rem; }
+  [data-discography] .track-card:hover { transform: none; }
+}

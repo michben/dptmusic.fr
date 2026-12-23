@@ -15,8 +15,6 @@
   <meta property="og:title" content="Contact — DPT">
   <meta property="og:description" content="Bookings, collaborations et presse : contactez DPT.">
   <meta property="og:image" content="https://dptmusic.fr/assets/img/artist.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="DPT">
   <meta property="og:url" content="https://dptmusic.fr/contact.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
-  <script src="assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script src="assets/js/main.js?v=7" defer></script>
 </head><body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
@@ -87,8 +85,12 @@
           </div>
 
           <div class="contact-card">
-            <h2>Réseaux sociaux</h2>
-            <ul class="socials" data-socials aria-label="DPT sur les réseaux"></ul>
+            <!-- Le titre et les réseaux s'affichent dès qu'un réseau est renseigné dans l'admin (« Liens et contact »). -->
+            <div data-if-socials hidden>
+              <h2>Suivre DPT</h2>
+              <ul class="socials" data-socials aria-label="DPT sur les réseaux"></ul>
+            </div>
+            <h2 data-if-no-socials>Écouter DPT</h2>
             <p style="margin-top:1rem"><a class="btn btn-primary" href="https://ditto.fm/dpt-dpt" data-listen>Écouter la musique</a></p>
           </div>
         </div>
@@ -140,6 +142,8 @@
         <p>&copy; <span data-year>2026</span> DPT. Tous droits réservés.</p>
         <ul class="footer-links">
           <li><a href="music.html">Musique</a></li>
+          <li><a href="vote.html">Vote</a></li>
+          <li><a href="about.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>

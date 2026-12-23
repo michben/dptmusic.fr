@@ -53,7 +53,9 @@
     deezer: "Deezer",
     soundcloud: "SoundCloud",
     tidal: "Tidal",
-    amazonMusic: "Amazon Music"
+    amazonMusic: "Amazon Music",
+    anghami: "Anghami",
+    iheart: "iHeartRadio"
   };
 
   /* Textes des étiquettes de statut (déjà sortie / à venir). */
@@ -159,6 +161,25 @@
         list.appendChild(el("li", {}, [a]));
       });
     });
+    // Blocs « Suivre DPT » : masqués tant qu'aucun réseau n'est renseigné.
+    var hasSocials = Object.keys(LABELS).some(function (k) { return socials && isFilled(socials[k]); });
+    $$("[data-if-socials]").forEach(function (n) { n.hidden = !hasSocials; });
+    $$("[data-if-no-socials]").forEach(function (n) { n.hidden = hasSocials; });
+  }
+
+  /* Lien « Vote » du menu : masqué tant qu'aucun vote n'est publié
+     (assets/data/duels.json vide), pour ne pas mener à une page vide. */
+  function initVoteLinks() {
+    if (/vote\.html$/.test(location.pathname)) return;
+    var links = $$("a[href='vote.html']");
+    if (!links.length) return;
+    getJSON("assets/data/duels.json").then(function (duels) {
+      var none = !Array.isArray(duels) || !duels.length;
+      links.forEach(function (a) {
+        var item = a.parentNode && a.parentNode.tagName === "LI" ? a.parentNode : a;
+        item.hidden = none;
+      });
+    }).catch(function () { /* en cas d'erreur, le lien reste visible */ });
   }
 
   /* Photo officielle et logo : chemins réglés dans site.json (images). */
@@ -343,7 +364,11 @@
         node.textContent = "Disponible maintenant";
         node.removeAttribute("data-countdown");
         var card = node.closest(".track-card");
-        if (card) card.classList.remove("is-soon");
+        if (card) {
+          card.classList.remove("is-soon");
+          var badge = card.querySelector(".track-status");
+          if (badge) badge.remove();
+        }
         return;
       }
       node.textContent = remainingText(target);
@@ -376,14 +401,15 @@
       if (img.src.indexOf("placeholder.jpg") === -1) img.src = "assets/img/covers/placeholder.jpg";
     }, { once: true });
 
+    // Sur la pochette, seule l'étiquette « À venir » est affichée : le reste
+    // (type, année) passe sous le titre pour ne pas cacher le visuel.
     var coverBox = el("div", { "class": "track-cover" }, [
       img,
-      type ? el("span", { "class": "track-type", text: type }) : null,
-      el("span", { "class": "track-status" + (soon ? " is-soon" : ""), text: STATUS_LABELS[release.status] })
+      soon ? el("span", { "class": "track-status is-soon", text: STATUS_LABELS.soon }) : null
     ]);
 
     var when = release.date ? "Sortie le " + release.text : "Date de sortie bientôt annoncée";
-    var meta = [artist, soon ? when : year].filter(Boolean).join(" · ");
+    var meta = [artist, type, soon ? when : year].filter(Boolean).join(" · ");
     var head = el("div", {}, [
       el("h3", { "class": "track-title", text: title }),
       el("p", { "class": "track-meta", text: meta })
@@ -412,7 +438,8 @@
       }, [soon ? null : icon("play"), el("span", { text: soon ? "Voir la page" : "Écouter" })]));
     }
 
-    // Plateformes : le nom est affiché à côté de l'icône.
+    // Plateformes : le nom est affiché à côté de l'icône. La liste est repliée
+    // sous « Choisir une plateforme » pour garder des cartes courtes sur mobile.
     // Un morceau pas encore sorti n'a pas encore de liens d'écoute à montrer.
     var platforms = el("ul", { "class": "platforms", "aria-label": "Plateformes d'écoute" });
     if (!soon) Object.keys(TRACK_PLATFORMS).forEach(function (key) {
@@ -424,7 +451,13 @@
           [icon(key), el("span", { "class": "platform-name", text: label })])
       ]));
     });
-    actions.appendChild(platforms);
+    if (platforms.children.length) {
+      var count = platforms.children.length;
+      actions.appendChild(el("details", { "class": "platforms-box" }, [
+        el("summary", { text: "Choisir une plateforme (" + count + ")" }),
+        platforms
+      ]));
+    }
 
     var card = el("article", { "class": "track-card" + (soon ? " is-soon" : ""), "data-type": typeKey(track), "data-id": track.id }, [
       coverBox,
@@ -547,6 +580,8 @@
     externalize(document);
 
     $$("[data-year]").forEach(function (n) { n.textContent = new Date().getFullYear(); });
+
+    initVoteLinks();
 
     getJSON(SITE_URL).then(applySite).catch(function (err) { console.error(err); });
 

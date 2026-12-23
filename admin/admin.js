@@ -213,6 +213,7 @@
       state.siteSha = files[1].sha;
       renderTracks();
       fillSettings();
+      renderTodo();
       show("app");
       document.dispatchEvent(new CustomEvent("dpt-admin:ready")); // onglet « Votes » (duels.js)
     });
@@ -601,6 +602,43 @@
     fillImages();
   }
 
+  /* « À compléter » : liste ce qui est encore vide, avec un bouton vers le bon onglet.
+     Rien n'est rempli automatiquement : c'est un simple rappel. */
+  function renderTodo() {
+    var box = $("todo");
+    var list = $("todo-list");
+    if (!box || !list) return;
+    var s = state.site || {};
+    function filled(v) { return typeof v === "string" && v.trim() !== ""; }
+    var about = s.about || {};
+    var legal = s.legal || {};
+    var socials = s.socials || {};
+    var items = [
+      [!filled(legal.publisher) || !filled(legal.manager), "Mentions légales : éditeur du site et responsable de la publication (obligatoires en France)", "texts"],
+      [!filled(about.bio), "Biographie de la page « À propos »", "texts"],
+      [!filled(s.tagline), "Slogan sous « DPT » sur l’accueil", "texts"],
+      [!Object.keys(socials).some(function (k) { return filled(socials[k]); }), "Réseaux sociaux (Instagram, TikTok, Spotify…)", "settings"],
+      [!filled(s.formspreeId), "Formulaire de contact (identifiant Formspree)", "settings"]
+    ].filter(function (item) { return item[0]; });
+
+    list.innerHTML = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var text = document.createElement("span");
+      text.textContent = item[1];
+      var go = document.createElement("button");
+      go.type = "button";
+      go.className = "icon-btn";
+      go.textContent = "Remplir";
+      go.addEventListener("click", function () { selectTab(item[2]); box.open = false; });
+      li.appendChild(text);
+      li.appendChild(go);
+      list.appendChild(li);
+    });
+    $("todo-title").textContent = "À compléter (" + items.length + ")";
+    box.hidden = !items.length;
+  }
+
   /* Copie modifiable de site.json : les champs qu'on ne touche pas sont conservés. */
   function siteCopy() { return JSON.parse(JSON.stringify(state.site)); }
 
@@ -611,6 +649,7 @@
       .then(function (sha) {
         state.site = site;
         state.siteSha = sha;
+        renderTodo();
         if (status) status.textContent = "";
         flash(done);
       })
