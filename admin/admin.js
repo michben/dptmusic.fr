@@ -383,6 +383,7 @@
     $("t-releaseDate").value = track ? track.releaseDate || "" : "";
     $("t-artist").value = track ? track.artist || "" : "DPT";
     $("t-mainLink").value = track ? track.mainLink || "" : "";
+    $("t-clip").value = track ? track.clip || "" : "";
     $("t-upcoming").checked = !!(track && track.upcoming === true);
     PLATFORMS.forEach(function (key) {
       $("t-" + key).value = track && track.platforms ? track.platforms[key] || "" : "";
@@ -465,6 +466,7 @@
       type: $("t-type").value,
       cover: old ? old.cover || "" : "",
       mainLink: $("t-mainLink").value.trim(),
+      clip: $("t-clip").value.trim(),
       // On part des liens existants pour garder ceux que le formulaire n'affiche pas (ex. Anghami, importés de ditto.fm).
       platforms: Object.assign({}, old && old.platforms)
     };

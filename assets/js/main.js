@@ -28,6 +28,7 @@
     x: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
     facebook: "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
     play: "M8 5v14l11-7z",
+    video: "M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z",
     search: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
   };
 
@@ -380,6 +381,51 @@
     if (!countdownTimer && $$("[data-countdown]").length) countdownTimer = setInterval(tickCountdowns, 1000);
   }
 
+  // ---- Mini clip : une seule fenêtre vidéo partagée par toutes les cartes ----
+  var clipDialog = null;
+  function closeClip() {
+    if (!clipDialog) return;
+    var video = $("video", clipDialog);
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    clipDialog.hidden = true;
+    document.body.classList.remove("clip-open");
+    if (clipDialog._opener) clipDialog._opener.focus();
+  }
+  function openClip(track, opener) {
+    if (!clipDialog) {
+      clipDialog = el("div", { "class": "clip-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "clip-modal-title", hidden: "" }, [
+        el("div", { "class": "clip-backdrop", "data-clip-close": "" }),
+        el("div", { "class": "clip-box" }, [
+          el("div", { "class": "clip-head" }, [
+            el("p", { "class": "clip-title", id: "clip-modal-title" }),
+            el("button", { "class": "clip-close", type: "button", "aria-label": "Fermer le mini clip", "data-clip-close": "", text: "×" })
+          ]),
+          el("video", { controls: "", playsinline: "", preload: "metadata" })
+        ])
+      ]);
+      clipDialog.addEventListener("click", function (e) {
+        if (e.target.hasAttribute("data-clip-close")) closeClip();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && clipDialog && !clipDialog.hidden) closeClip();
+      });
+      document.body.appendChild(clipDialog);
+    }
+    var video = $("video", clipDialog);
+    $(".clip-title", clipDialog).textContent = "Mini clip · " + (track.title || "");
+    video.setAttribute("aria-label", "Mini clip de « " + (track.title || "") + " »");
+    if (isFilled(track.cover)) video.poster = track.cover; else video.removeAttribute("poster");
+    video.src = track.clip;
+    clipDialog._opener = opener;
+    clipDialog.hidden = false;
+    document.body.classList.add("clip-open");
+    $(".clip-close", clipDialog).focus();
+    var play = video.play();
+    if (play && play.catch) play.catch(function () { /* lecture lancée par l'utilisateur via les contrôles */ });
+  }
+
   function trackCard(track) {
     var title = track.title || "Sans titre";
     var cover = isFilled(track.cover) ? track.cover : "assets/img/covers/placeholder.jpg";
@@ -441,6 +487,17 @@
         href: track.mainLink,
         "aria-label": (soon ? "Voir la page de « " : "Écouter « ") + title + " »"
       }, [soon ? null : icon("play"), el("span", { text: soon ? "Voir la page" : "Écouter" })]));
+    }
+
+    // Mini clip vidéo du morceau (champ « clip » de tracks.json), s'il existe.
+    if (isFilled(track.clip)) {
+      var clipBtn = el("button", {
+        "class": "btn btn-ghost btn-clip",
+        type: "button",
+        "aria-label": "Voir le mini clip de « " + title + " »"
+      }, [icon("video"), el("span", { text: "Voir le mini clip" })]);
+      clipBtn.addEventListener("click", function () { openClip(track, clipBtn); });
+      actions.appendChild(clipBtn);
     }
 
     // Plateformes : le nom est affiché à côté de l'icône. La liste est repliée

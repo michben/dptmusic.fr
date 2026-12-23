@@ -27,6 +27,7 @@
     "type": "Single",
     "cover": "assets/img/covers/vingt-horizons.jpg?v=mxyrq6in",
     "mainLink": "https://ditto.fm/vingt-horizons",
+    "clip": "assets/video/clips/vingt-horizons.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/4L8bIuRyvvSnVAp39fL3tG",
       "appleMusic": "",
@@ -47,6 +48,7 @@
     "type": "Single",
     "cover": "assets/img/covers/le-magasin-des-mirages.jpg?v=mxt6tpt9",
     "mainLink": "https://ditto.fm/le-magasin-des-mirages",
+    "clip": "assets/video/clips/le-magasin-des-mirages.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6kXWg2TS7w6SaReycaXjjg",
       "appleMusic": "",
@@ -69,6 +71,7 @@
     "type": "Single",
     "cover": "assets/img/covers/personne-ne-dort.jpg?v=mxt6t2a4",
     "mainLink": "https://ditto.fm/personne-ne-dort",
+    "clip": "assets/video/clips/personne-ne-dort.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6K3SwRIXhVgzgqx0fcxHli",
       "appleMusic": "",
@@ -91,6 +94,7 @@
     "type": "Single",
     "cover": "assets/img/covers/sous-la-surface-du-bruit.jpg?v=mxt6klvq",
     "mainLink": "https://ditto.fm/sous-la-surface-du-bruit",
+    "clip": "assets/video/clips/sous-la-surface-du-bruit.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/3KcgiEzij90kml3xcLNz5Y",
       "appleMusic": "",
@@ -112,6 +116,7 @@
     "type": "Single",
     "cover": "assets/img/covers/ou-est-tu.jpg?v=mvpbbrii",
     "mainLink": "https://ditto.fm/ou-est-tu",
+    "clip": "assets/video/clips/ou-est-tu.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6svOHNseFjLjaf6RgBwMQ6",
       "appleMusic": "",
@@ -134,6 +139,7 @@
     "type": "Single",
     "cover": "assets/img/covers/dans-mes-os.jpg?v=mvpbb4vd",
     "mainLink": "https://ditto.fm/dans-mes-os",
+    "clip": "assets/video/clips/dans-mes-os.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6mQE7o7F4qOU3rN0waan2x",
       "appleMusic": "",
@@ -156,6 +162,7 @@
     "type": "Single",
     "cover": "assets/img/covers/je-me-choisis.jpg?v=mvpbapxg",
     "mainLink": "https://ditto.fm/je-me-choisis-dpt",
+    "clip": "assets/video/clips/je-me-choisis.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/01WSalswBrmCOkWSNK8404",
       "appleMusic": "",
@@ -178,6 +185,7 @@
     "type": "Single",
     "cover": "assets/img/covers/blcs26.jpg?v=mvpba9es",
     "mainLink": "https://ditto.fm/blcs26",
+    "clip": "assets/video/clips/blcs26.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/0exHUaKU1iqqaDPIKVTif2",
       "appleMusic": "",
@@ -200,6 +208,7 @@
     "type": "Single",
     "cover": "assets/img/covers/bloc20us26.jpg?v=mvpb8lsh",
     "mainLink": "https://ditto.fm/bloc20us26",
+    "clip": "assets/video/clips/bloc20us26.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6VjEazL4eCWdwJ27UKwADh",
       "appleMusic": "",
@@ -222,6 +231,7 @@
     "type": "Single",
     "cover": "assets/img/covers/qui-suis-je.jpg?v=mvl10z68",
     "mainLink": "https://ditto.fm/qui-suis-je-dpt",
+    "clip": "assets/video/clips/qui-suis-je.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/1QaHt68aEfYBcOkFDXa5kC",
       "appleMusic": "",
@@ -244,6 +254,7 @@
     "type": "Single",
     "cover": "assets/img/covers/d-t.jpg?v=mvl100uu",
     "mainLink": "https://ditto.fm/dpt-dpt",
+    "clip": "assets/video/clips/d-t.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/4ocCXtbwKVUINXM8x5Wi4C",
       "appleMusic": "",
@@ -266,6 +277,7 @@
     "type": "Single",
     "cover": "assets/img/covers/le-train-invisible.jpg?v=mvl0zaaw",
     "mainLink": "https://ditto.fm/le-train-invisible",
+    "clip": "assets/video/clips/le-train-invisible.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/5yVmVYbGJ1YNbzYtbtrVKi",
       "appleMusic": "",
