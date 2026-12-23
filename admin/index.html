@@ -10,9 +10,9 @@
   <title>Admin — DPT</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=7">
-  <link rel="stylesheet" href="admin.css?v=7">
-  <script src="admin.js?v=7" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="admin.css?v=8">
+  <script src="admin.js?v=8" defer></script>
   <script src="duels.js?v=2" defer></script>
 </head>
 <body>
@@ -300,6 +300,11 @@
       <div>
         <label for="t-mainLink">Lien principal du bouton « Écouter » *</label>
         <input id="t-mainLink" name="mainLink" type="url" placeholder="https://ditto.fm/…" required>
+      </div>
+      <div>
+        <label for="t-clip">Mini clip vidéo (facultatif)</label>
+        <input id="t-clip" name="clip" type="text" placeholder="assets/video/clips/mon-titre.mp4">
+        <p class="hint">Fichier .mp4 vertical déposé dans assets/video/clips/, ou lien direct vers une vidéo .mp4. Vide = pas de bouton « Voir le mini clip ».</p>
       </div>
       <fieldset>
         <legend>Liens directs (facultatifs)</legend>

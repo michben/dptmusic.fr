@@ -126,6 +126,14 @@ Ensuite, il n’y a plus rien à faire : l’action se relance seule si le dossi
 
 ---
 
+## Mini clips vidéo des morceaux
+
+Chaque morceau peut avoir un mini clip vertical (format TikTok/Reels). Sur la page Musique, la carte affiche alors un bouton « Voir le mini clip » qui ouvre la vidéo par-dessus la page.
+
+- Les vidéos sont dans `assets/video/clips/` (une par morceau, nommée comme l’`id` du morceau, ex. `blcs26.mp4`), réduites en 540 × 960 pour rester légères (2 à 4 Mo).
+- Le lien est dans le champ `clip` de `assets/data/tracks.json`, modifiable dans l’admin (champ « Mini clip vidéo »). Vide = pas de bouton.
+- Pour réduire une nouvelle vidéo : `ffmpeg -i clip.mp4 -vf scale=540:960 -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart assets/video/clips/mon-id.mp4`
+
 ## Ajouter un nouveau morceau à la main
 
 L’espace admin ci-dessus est la méthode la plus simple. Pour le faire directement dans les fichiers :

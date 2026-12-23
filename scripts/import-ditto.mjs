@@ -268,6 +268,7 @@ async function main() {
       type: (old && old.type) || "Single",
       cover: (old && old.cover) || "",
       mainLink: url,
+      clip: (old && old.clip) || "",
       platforms: Object.assign({ spotify: "", appleMusic: "", youtube: "", deezer: "" }, old && old.platforms, page.platforms)
     };
     // Pas encore sorti : on retire les anciens liens de connexion éventuels et on
