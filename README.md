@@ -24,6 +24,7 @@ dptmusic.fr/
 ├── contact.html            Contact
 ├── mentions-legales.html   Mentions légales (textes saisis dans l’admin)
 ├── 404.html                Page « introuvable »
+├── titres/                 Une page par morceau (générée, voir « Référencement »)
 ├── admin/                  Espace admin (gestion des sorties et des liens)
 ├── assets/
 │   ├── css/style.css       Styles (couleurs en haut du fichier)
@@ -336,6 +337,9 @@ Ou en ligne : https://dnschecker.org.
 
 ## Référencement (SEO)
 
-- Chaque page a son titre, sa description et les balises de partage (Open Graph / X). L’image de partage est `assets/img/artist.jpg`.
-- `sitemap.xml` liste les pages. Si vous ajoutez une page, ajoutez-la aussi au sitemap.
+- Chaque page a son titre, sa description et les balises de partage (Open Graph / X). L’image de partage est `assets/img/artist.jpg`, sauf sur les pages des titres où c’est la pochette.
+- **Une page par morceau** est générée automatiquement dans `titres/` (ex. `https://dptmusic.fr/titres/vingt-horizons.html`) : titre, pochette, liens d’écoute et données structurées `MusicRecording` pour Google. Sur la page Musique, le nom d’un morceau mène à sa page, et la liste « Tous les titres » est lisible par Google sans JavaScript.
+- L’accueil contient les données structurées de l’artiste (`MusicGroup`) : nom, photo, liste des titres et, dès qu’ils sont renseignés dans l’admin, les réseaux sociaux (`sameAs`), le slogan et l’accroche « À propos ».
+- Tout cela, ainsi que `sitemap.xml`, est régénéré par l’action GitHub **« Référencement »** (`scripts/build-seo.mjs`) à chaque modification de `tracks.json` ou `site.json` (admin, import ditto.fm ou GitHub). Ne modifiez pas les fichiers de `titres/` à la main. Pour lancer à la main : `node scripts/build-seo.mjs`.
+- Si vous ajoutez une page fixe, ajoutez-la à la liste `pages` de `scripts/build-seo.mjs` (le sitemap est généré).
 - Après la mise en ligne, déclarez le site sur https://search.google.com/search-console et soumettez `https://dptmusic.fr/sitemap.xml`.
