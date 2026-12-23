@@ -1,0 +1,51 @@
+# Référencement : régénère les pages des titres (titres/), la liste « Tous les
+# titres » de music.html, les données structurées de l'accueil et sitemap.xml
+# dès que les données du site changent (admin, import ditto.fm ou GitHub).
+# Voir scripts/build-seo.mjs.
+
+name: Référencement
+
+on:
+  push:
+    paths:
+      - assets/data/tracks.json
+      - assets/data/site.json
+      - scripts/build-seo.mjs
+      - music.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-seo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Génération des pages pour Google
+        run: node scripts/build-seo.mjs
+
+      - name: Publication sur le site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -A titres music.html index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Rien à publier."
+            exit 0
+          fi
+          git commit -m "Référencement : pages des titres et plan du site mis à jour"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break
+            sleep 3
+          done

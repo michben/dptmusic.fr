@@ -756,3 +756,22 @@ blockquote.signature {
   [data-discography] .track-title { font-size: 1.1rem; }
   [data-discography] .track-card:hover { transform: none; }
 }
+
+/* ------------------------------------------------------------------------ */
+/* Pages des titres (titres/<id>.html) et liste « Tous les titres »          */
+/* ------------------------------------------------------------------------ */
+.track-title a { color: inherit; text-decoration: none; }
+.track-title a:hover { color: var(--accent); }
+.track-page { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 760px) { .track-page { grid-template-columns: minmax(0, 420px) 1fr; gap: 3rem; } }
+.track-page-cover img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+.track-page .hero-actions { margin: 1.5rem 0; }
+.track-page-h2 { font-size: 1.1rem; margin: 1.5rem 0 .75rem; }
+.breadcrumb { font-size: .9rem; color: var(--text-muted); margin-bottom: 1rem; }
+.breadcrumb a { color: inherit; }
+.seo-tracklist { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.seo-tracklist a {
+  display: inline-block; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--text-muted); text-decoration: none; font-size: .95rem;
+}
+.seo-tracklist a:hover { color: var(--text); border-color: var(--accent); }

@@ -55,12 +55,17 @@ jobs:
             echo "Aucune demande à traiter."
           fi
 
+      # Une publication faite par cette action ne relance pas l'action « Référencement » :
+      # les pages des titres sont donc régénérées ici aussi.
+      - name: Pages des titres pour Google
+        run: node scripts/build-seo.mjs
+
       - name: Publication sur le site
         run: |
           rm -rf node_modules
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/data/tracks.json assets/img/covers import
+          git add -A assets/data/tracks.json assets/img/covers import titres music.html index.html sitemap.xml
           if git diff --cached --quiet; then
             echo "Rien à publier."
             exit 0

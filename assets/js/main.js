@@ -411,7 +411,12 @@
     var when = release.date ? "Sortie le " + release.text : "Date de sortie bientôt annoncée";
     var meta = [artist, type, soon ? when : year].filter(Boolean).join(" · ");
     var head = el("div", {}, [
-      el("h3", { "class": "track-title", text: title }),
+      // Le titre mène à la page du morceau (titres/<id>.html, générée pour le référencement).
+      el("h3", { "class": "track-title" }, [
+        /^[a-z0-9][a-z0-9-]*$/.test(String(track.id || ""))
+          ? el("a", { href: "titres/" + track.id + ".html", text: title })
+          : el("span", { text: title })
+      ]),
       el("p", { "class": "track-meta", text: meta })
     ]);
 
