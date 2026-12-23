@@ -10,10 +10,10 @@
   <title>Admin — DPT</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=6">
-  <link rel="stylesheet" href="admin.css?v=6">
-  <script src="admin.js?v=6" defer></script>
-  <script src="duels.js?v=1" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=7">
+  <link rel="stylesheet" href="admin.css?v=7">
+  <script src="admin.js?v=7" defer></script>
+  <script src="duels.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,6 +23,7 @@
       </a>
       <div class="admin-header-actions">
         <span class="admin-badge">Admin</span>
+        <a class="btn btn-ghost btn-sm" href="../index.html" target="_blank" rel="noopener">Voir le site</a>
         <button class="btn btn-ghost btn-sm" type="button" id="logout" hidden>Se déconnecter</button>
       </div>
     </div>
@@ -73,6 +74,13 @@
         </div>
 
         <p class="admin-flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+        <!-- À compléter : rappelle ce qui manque encore sur le site (admin.js, renderTodo). -->
+        <details class="admin-panel admin-todo" id="todo" hidden>
+          <summary><span id="todo-title">À compléter</span></summary>
+          <p class="hint">Ces éléments sont vides : ils sont masqués sur le site tant que vous ne les remplissez pas.</p>
+          <ul id="todo-list"></ul>
+        </details>
 
         <!-- Sorties -->
         <div id="tracks-view" role="tabpanel" aria-labelledby="tab-tracks">
