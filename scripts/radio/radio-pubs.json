@@ -1,0 +1,111 @@
+{
+  "_aide": "Les annonces « pub » de Radio DPT. Chaque scène est une petite pub mise en scène. {titre} = le titre du morceau tel qu'il est prononcé (champ « spoken » de radio-config.json). role : homme, femme, auditeur (voix tirée au hasard), ou une voix précise. fx : normal, grave (voix de bande-annonce), rapide (mentions légales), telephone, echo, murmure, aigu, stade. sfx (avant la réplique) : boum, swoosh, sonnerie, bip-info, caisse, foule, ding, decroche. pause = silence en secondes avant la réplique. fond : musique sous la scène (pop, bande-annonce, teleachat, info, aucun).",
+  "stations": [
+    {
+      "id": "station-accueil",
+      "fond": "pop",
+      "lignes": [
+        { "role": "homme", "texte": "Bienvenue sur Radio D P T, la radio officielle de D P T.", "sfx": "swoosh" },
+        { "role": "femme", "texte": "Que des sons de D P T, en continu.", "pause": 0.2 },
+        { "role": "homme", "texte": "Radio D P T !", "fx": "echo", "sfx": "ding", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "station-bande-annonce",
+      "fond": "bande-annonce",
+      "lignes": [
+        { "role": "homme", "texte": "Une seule radio.", "fx": "grave", "sfx": "boum" },
+        { "role": "homme", "texte": "Un seul artiste.", "fx": "grave", "sfx": "boum", "pause": 0.3 },
+        { "role": "homme", "texte": "Radio D P T.", "fx": "grave", "sfx": "boum", "pause": 0.3 },
+        { "role": "femme", "texte": "En continu sur D P T music point F R.", "fx": "rapide", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "station-auditeur",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "auditeur", "texte": "Allô ? C'est bien Radio D P T ?", "fx": "telephone", "sfx": "sonnerie" },
+        { "role": "femme", "texte": "Oui, vous êtes bien sur Radio D P T, la radio cent pour cent D P T !", "sfx": "decroche", "pause": 0.2 },
+        { "role": "auditeur", "texte": "Génial, je reste !", "fx": "telephone", "pause": 0.2 }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bande-annonce",
+      "fond": "bande-annonce",
+      "lignes": [
+        { "role": "homme", "texte": "Dans un monde où le silence n'existe plus...", "fx": "grave", "sfx": "boum" },
+        { "role": "homme", "texte": "un son va tout changer.", "fx": "grave", "sfx": "boum", "pause": 0.3 },
+        { "role": "homme", "texte": "{titre}.", "fx": "grave", "sfx": "boum", "pause": 0.4 },
+        { "role": "femme", "texte": "Disponible sur toutes les plateformes. Écoutez sans modération.", "fx": "rapide", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "teleachat",
+      "fond": "teleachat",
+      "lignes": [
+        { "role": "homme", "texte": "Vous en avez assez des playlists sans saveur ?", "sfx": "swoosh" },
+        { "role": "femme", "texte": "Oh oui, alors !", "fx": "aigu", "pause": 0.15 },
+        { "role": "homme", "texte": "Alors découvrez tout de suite : {titre} !", "sfx": "caisse", "pause": 0.15 },
+        { "role": "femme", "texte": "Incroyable !", "fx": "aigu", "pause": 0.1 },
+        { "role": "homme", "texte": "Offre valable sur toutes les plateformes d'écoute. Aucun remboursement de frissons.", "fx": "rapide", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "flash-info",
+      "fond": "info",
+      "lignes": [
+        { "role": "femme", "texte": "Flash spécial Radio D P T.", "sfx": "bip-info" },
+        { "role": "femme", "texte": "Une alerte sonore vient d'être déclenchée.", "pause": 0.2 },
+        { "role": "homme", "texte": "Je confirme, ici, tout le monde monte le son.", "fx": "telephone", "pause": 0.2 },
+        { "role": "femme", "texte": "Le titre en cause : {titre}. Restez à l'écoute.", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "appel-auditeur",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "auditeur", "texte": "Allô, Radio D P T ? Je voudrais entendre {titre}, s'il vous plaît !", "fx": "telephone", "sfx": "sonnerie" },
+        { "role": "homme", "texte": "Pas de problème, c'est pour vous !", "sfx": "decroche", "pause": 0.2 },
+        { "role": "homme", "texte": "Radio D P T !", "fx": "echo", "sfx": "ding", "pause": 0.1 }
+      ]
+    },
+    {
+      "id": "murmure",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "femme", "texte": "Approchez... Encore un peu...", "fx": "murmure" },
+        { "role": "femme", "texte": "Voici... {titre}.", "fx": "murmure", "pause": 0.4 },
+        { "role": "homme", "texte": "Radio D P T !", "fx": "stade", "sfx": "boum", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "notice",
+      "fond": "pop",
+      "lignes": [
+        { "role": "homme", "texte": "{titre}, de D P T.", "sfx": "ding" },
+        { "role": "homme", "texte": "À écouter fort, plusieurs fois par jour.", "pause": 0.2 },
+        { "role": "femme", "texte": "Si les frissons persistent, montez le son. Demandez conseil à votre casque.", "fx": "rapide", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "ring",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "homme", "texte": "Mesdames et messieurs...", "fx": "stade", "sfx": "foule" },
+        { "role": "homme", "texte": "Sur le ring de Radio D P T...", "fx": "stade", "pause": 0.2 },
+        { "role": "homme", "texte": "{titre} !", "fx": "stade", "sfx": "boum", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "meteo",
+      "fond": "pop",
+      "lignes": [
+        { "role": "femme", "texte": "La météo de Radio D P T.", "sfx": "swoosh" },
+        { "role": "femme", "texte": "Grand soleil sur vos oreilles, avec de fortes chances de refrain.", "pause": 0.2 },
+        { "role": "homme", "texte": "Tout de suite : {titre} !", "sfx": "ding", "pause": 0.2 }
+      ]
+    }
+  ]
+}

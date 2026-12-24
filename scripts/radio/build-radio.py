@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Fabrique les fichiers audio de Radio DPT.
 
-- un extrait de 20 à 30 s par morceau (tiré du mini clip ou d'un autre fichier)
-- un jingle « pub radio » par morceau (voix de synthèse + petit habillage musical)
-- un jingle d'accueil de la station
+- un extrait de 20 à 30 s par morceau qui a un son (champ « source »)
+- pour chaque morceau, plusieurs annonces « pub » mises en scène, tirées de
+  radio-pubs.json (voix de synthèse variées, bruitages, musique de fond)
+- les annonces de la station
 - le fichier assets/data/radio.json lu par assets/js/radio.js
 
-Prérequis : ffmpeg, numpy, et Piper (pip install piper-tts) avec la voix
-française indiquée dans radio-config.json, téléchargée depuis
-https://huggingface.co/rhasspy/piper-voices (fichiers .onnx et .onnx.json).
+Prérequis : ffmpeg (avec rubberband), numpy, et Piper (pip install piper-tts)
+avec les voix françaises suivantes, téléchargées depuis
+https://huggingface.co/rhasspy/piper-voices (fichiers .onnx et .onnx.json) :
+fr_FR-tom-medium, fr_FR-siwis-medium, fr_FR-upmc-medium.
 
 Usage : python3 scripts/radio/build-radio.py --voices /dossier/des/voix
+        [--only id1 id2]   ne refaire que ces morceaux
+        [--no-pubs]        ne refaire que les extraits et radio.json
 """
 import argparse
 import json
+import random
 import subprocess
 import tempfile
 import wave
@@ -22,10 +27,20 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = Path(__file__).with_name("radio-config.json")
+HERE = Path(__file__).parent
+CONFIG = HERE / "radio-config.json"
+PUBS = HERE / "radio-pubs.json"
 OUT = ROOT / "assets" / "audio" / "radio"
+JINGLES = OUT / "jingles"
 MANIFEST = ROOT / "assets" / "data" / "radio.json"
 SR = 44100
+PUBS_PER_TRACK = 3
+
+# Voix disponibles : (fichier, numéro de locuteur)
+VOICES = {
+    "homme": [("fr_FR-tom-medium", None), ("fr_FR-upmc-medium", 1)],
+    "femme": [("fr_FR-siwis-medium", None), ("fr_FR-upmc-medium", 0)],
+}
 
 
 def run(*args):
@@ -40,60 +55,10 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-# --- Habillage musical du jingle ------------------------------------------------
-
-def tone(freq, length, decay=3.0, harmonics=(1.0, 0.35, 0.12)):
-    t = np.arange(int(length * SR)) / SR
-    sig = sum(a * np.sin(2 * np.pi * freq * (i + 1) * t) for i, a in enumerate(harmonics))
-    env = np.exp(-decay * t) * np.minimum(1, t / 0.004)
-    return sig * env
-
-
-def place(buf, sig, at):
-    i = int(at * SR)
-    end = min(len(buf), i + len(sig))
-    buf[i:end] += sig[: end - i]
-
-
-def jingle_bed(voice_len):
-    """Petit « swoosh » + arpège en ouverture, nappe douce sous la voix, « bling » final."""
-    total = 0.9 + voice_len + 1.2
-    buf = np.zeros(int(total * SR))
-    rng = np.random.default_rng(26)
-
-    # Swoosh montant (bruit filtré de plus en plus aigu)
-    n = int(0.7 * SR)
-    noise = rng.standard_normal(n)
-    smooth = np.convolve(noise, np.ones(6) / 6, mode="same")
-    swoosh = (noise - smooth) * np.linspace(0, 1, n) ** 2 * 0.18
-    place(buf, swoosh, 0.0)
-
-    # Arpège d'ouverture (la majeur) puis accord tenu léger
-    notes = [440.0, 554.37, 659.25, 880.0]
-    for k, f in enumerate(notes):
-        place(buf, tone(f, 1.6, decay=2.6) * 0.22, 0.55 + k * 0.09)
-
-    # Nappe sous la voix
-    t = np.arange(int((voice_len + 0.6) * SR)) / SR
-    pad = sum(np.sin(2 * np.pi * f * t + p) for f, p in ((220.0, 0), (277.18, 1), (329.63, 2)))
-    env = np.minimum(1, t / 0.4) * np.minimum(1, (t[-1] - t) / 0.5)
-    place(buf, pad * env * 0.035, 0.9)
-
-    # Pulsation discrète (kick doux) au tempo 120
-    kick_t = np.arange(int(0.18 * SR)) / SR
-    kick = np.sin(2 * np.pi * (55 + 90 * np.exp(-kick_t * 30)) * kick_t) * np.exp(-kick_t * 18) * 0.25
-    beat = 0.9
-    while beat < 0.9 + voice_len:
-        place(buf, kick, beat)
-        beat += 0.5
-
-    # « Bling » final
-    end = 0.9 + voice_len + 0.1
-    for k, f in enumerate([880.0, 1318.5]):
-        place(buf, tone(f, 1.1, decay=3.2) * 0.2, end + k * 0.08)
-
-    buf /= max(1e-9, np.abs(buf).max()) / 0.8
-    return buf, total
+def read_wav(path):
+    with wave.open(str(path), "rb") as wf:
+        data = np.frombuffer(wf.readframes(wf.getnframes()), np.int16)
+    return data.astype(np.float32) / 32768
 
 
 def write_wav(path, mono):
@@ -105,27 +70,189 @@ def write_wav(path, mono):
         wf.writeframes(data.tobytes())
 
 
-def make_jingle(voice, text, dest, tmp):
-    from piper import SynthesisConfig
+# --- Bruitages -------------------------------------------------------------------
 
-    raw = tmp / "voice_raw.wav"
-    with wave.open(str(raw), "wb") as wf:
-        voice.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=0.92))
-    # Voix « radio » : coupe le grave, compression, petite présence
-    vox = tmp / "voice.wav"
-    run("-i", str(raw), "-af",
-        "highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,"
-        "aresample=44100,loudnorm=I=-16:TP=-2",
-        "-ac", "1", str(vox))
-    bed, total = jingle_bed(duration(vox))
-    bed_wav = tmp / "bed.wav"
-    write_wav(bed_wav, bed)
-    run("-i", str(bed_wav), "-i", str(vox), "-filter_complex",
-        "[1:a]adelay=900|900,apad[v];"
-        "[0:a]volume=0.55[b];"
-        "[b][v]amix=inputs=2:duration=first:normalize=0,"
-        f"atrim=0:{total:.2f},afade=t=out:st={total - 0.4:.2f}:d=0.4,loudnorm=I=-14:TP=-1.5",
-        "-ar", str(SR), "-ac", "2", "-b:a", "128k", str(dest))
+def t_axis(length):
+    return np.arange(int(length * SR)) / SR
+
+
+def tone(freq, length, decay=3.0, harmonics=(1.0, 0.35, 0.12)):
+    t = t_axis(length)
+    sig = sum(a * np.sin(2 * np.pi * freq * (i + 1) * t) for i, a in enumerate(harmonics))
+    return sig * np.exp(-decay * t) * np.minimum(1, t / 0.004)
+
+
+def lowpass(x, n):
+    return np.convolve(x, np.ones(n) / n, mode="same")
+
+
+def sfx(name, rng):
+    """Renvoie (signal, avance) : avance = durée du bruitage avant que la voix commence."""
+    if name == "boum":
+        t = t_axis(1.6)
+        body = np.sin(2 * np.pi * (32 + 60 * np.exp(-t * 6)) * t) * np.exp(-t * 2.2)
+        hit = lowpass(rng.standard_normal(len(t)), 30) * np.exp(-t * 14) * 2
+        return (body + hit) * 0.9, 0.25
+    if name == "swoosh":
+        n = int(0.7 * SR)
+        noise = rng.standard_normal(n)
+        return (noise - lowpass(noise, 6)) * np.linspace(0, 1, n) ** 2 * 0.35, 0.55
+    if name == "sonnerie":
+        t = t_axis(1.1)
+        ring = (np.sin(2 * np.pi * 440 * t) + 0.5 * np.sin(2 * np.pi * 480 * t)) * (np.sin(2 * np.pi * 20 * t) > 0)
+        ring *= np.minimum(1, t / 0.01) * np.minimum(1, (t[-1] - t) / 0.02)
+        sig = np.concatenate([ring, np.zeros(int(0.4 * SR)), ring]) * 0.25
+        return sig, len(sig) / SR + 0.15
+    if name == "decroche":
+        t = t_axis(0.12)
+        return lowpass(rng.standard_normal(len(t)), 4) * np.exp(-t * 60) * 0.8, 0.1
+    if name == "bip-info":
+        beep = tone(1046.5, 0.14, decay=4, harmonics=(1.0, 0.2))
+        sig = np.zeros(int(0.75 * SR))
+        for k in range(3):
+            i = int(k * 0.22 * SR)
+            sig[i:i + len(beep)] += beep * (0.35 if k < 2 else 0.45)
+        return sig, 0.8
+    if name == "caisse":
+        t = t_axis(1.0)
+        clack = lowpass(rng.standard_normal(len(t)), 3) * np.exp(-t * 40) * 0.6
+        bell = (tone(2093, 1.0, decay=4) + tone(3136, 1.0, decay=5)) * 0.25
+        bell = np.concatenate([np.zeros(int(0.08 * SR)), bell])[: len(t)]
+        return clack + bell, 0.0
+    if name == "ding":
+        return (tone(880, 1.2, decay=3.2) + np.concatenate([np.zeros(int(0.08 * SR)), tone(1318.5, 1.12, decay=3.2)])) * 0.25, 0.15
+    if name == "foule":
+        t = t_axis(4.0)
+        noise = rng.standard_normal(len(t))
+        crowd = lowpass(noise, 12) - lowpass(noise, 80)
+        crowd *= (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t) ** 2)
+        crowd *= np.minimum(1, t / 0.6) * np.minimum(1, (t[-1] - t) / 1.5)
+        return crowd * 0.5, 0.7
+    raise ValueError(f"bruitage inconnu : {name}")
+
+
+def bed(kind, total, rng):
+    """Musique de fond sous la scène."""
+    t = t_axis(total)
+    if kind == "aucun":
+        return np.zeros(len(t))
+    fade = np.minimum(1, t / 0.4) * np.minimum(1, (t[-1] - t) / 0.6)
+    if kind == "bande-annonce":
+        drone = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((55, 1.0), (82.4, 0.6), (110, 0.3)))
+        swell = 0.5 + 0.5 * np.sin(2 * np.pi * t / max(total, 1) * 0.5 - np.pi / 2)
+        return drone * swell * fade * 0.12
+    out = np.zeros(len(t))
+    if kind == "teleachat":
+        step, notes = 60 / 140 / 2, [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46]
+        k, at = 0, 0.0
+        while at < total:
+            note = tone(notes[k % len(notes)], 0.2, decay=10, harmonics=(1.0, 0.0, 0.3, 0.0, 0.15))
+            i = int(at * SR)
+            out[i:i + len(note)] += note[: len(out) - i]
+            k, at = k + 1, at + step
+        return out * fade * 0.09
+    if kind == "info":
+        tick = tone(1500, 0.04, decay=60, harmonics=(1.0,))
+        at = 0.8
+        while at < total:
+            i = int(at * SR)
+            out[i:i + len(tick)] += tick[: len(out) - i]
+            at += 0.5
+        pad = sum(np.sin(2 * np.pi * f * t) for f in (196.0, 246.94, 293.66))
+        return (out * 0.15 + pad * 0.03) * fade
+    # pop : nappe + kick doux au tempo 120
+    pad = sum(np.sin(2 * np.pi * f * t + p) for f, p in ((220.0, 0), (277.18, 1), (329.63, 2)))
+    kt = t_axis(0.18)
+    kick = np.sin(2 * np.pi * (55 + 90 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 18)
+    at = 0.5
+    while at < total - 0.5:
+        i = int(at * SR)
+        out[i:i + len(kick)] += kick[: len(out) - i]
+        at += 0.5
+    return (pad * 0.035 + out * 0.2) * fade
+
+
+# --- Voix ------------------------------------------------------------------------
+
+FX = {
+    # effet : (vitesse Piper, filtre ffmpeg, gain dB)
+    "normal": (0.95, "highpass=f=90,equalizer=f=3000:t=q:w=1:g=3", 0),
+    "grave": (1.12, "rubberband=pitch=0.78,highpass=f=40,equalizer=f=120:t=q:w=1:g=4,aecho=0.8:0.6:60|130:0.3|0.2", 1),
+    "rapide": (0.72, "highpass=f=150", -3),
+    "telephone": (0.95, "highpass=f=400,highpass=f=400,lowpass=f=3200,lowpass=f=3200,acompressor=threshold=-25dB:ratio=6", -2),
+    "echo": (0.95, "highpass=f=90,aecho=0.8:0.8:180|360:0.45|0.25", 1),
+    "murmure": (1.2, "highpass=f=250,aecho=0.8:0.5:40:0.3", -7),
+    "aigu": (0.9, "rubberband=pitch=1.25", 0),
+    "stade": (1.05, "rubberband=pitch=0.92,highpass=f=80,aecho=0.8:0.7:220|440:0.3|0.15", 2),
+}
+
+
+class Speaker:
+    def __init__(self, voices_dir):
+        from piper import PiperVoice
+        self.dir = Path(voices_dir)
+        self.cache = {}
+        self.PiperVoice = PiperVoice
+
+    def voice(self, name):
+        if name not in self.cache:
+            self.cache[name] = self.PiperVoice.load(str(self.dir / f"{name}.onnx"))
+        return self.cache[name]
+
+    def say(self, text, who, fx, tmp):
+        from piper import SynthesisConfig
+        name, speaker, pitch = who
+        speed, chain, gain = FX[fx]
+        if pitch != 1:
+            chain = f"rubberband=pitch={pitch:.2f}," + chain
+        raw = tmp / "line_raw.wav"
+        with wave.open(str(raw), "wb") as wf:
+            self.voice(name).synthesize_wav(text, wf, syn_config=SynthesisConfig(speaker_id=speaker, length_scale=speed))
+        out = tmp / "line.wav"
+        run("-i", str(raw), "-af",
+            f"aresample={SR},{chain},acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
+            f"loudnorm=I=-17:TP=-2,volume={gain}dB",
+            "-ac", "1", "-ar", str(SR), str(out))
+        return read_wav(out)
+
+
+def make_scene(scene, spoken, dest, speaker, rng, tmp):
+    cast = {
+        "homme": rng.choice(VOICES["homme"]) + (1,),
+        "femme": rng.choice(VOICES["femme"]) + (1,),
+    }
+    # l'auditeur au téléphone : une des voix, un peu plus grave ou plus aiguë à chaque fois
+    cast["auditeur"] = rng.choice(VOICES["homme"] + VOICES["femme"]) + (rng.choice([0.86, 0.92, 1.1, 1.18]),)
+    nprng = np.random.default_rng(rng.randrange(1 << 30))
+    voice_track, fx_track = [], []
+    at = 0.2
+    for line in scene["lignes"]:
+        at += float(line.get("pause", 0))
+        if line.get("sfx"):
+            sig, lead = sfx(line["sfx"], nprng)
+            fx_track.append((at, sig))
+            at += lead
+        text = line["texte"].replace("{titre}", spoken)
+        who = cast.get(line["role"]) or (line["role"], None, 1)
+        speech = speaker.say(text, who, line.get("fx", "normal"), tmp)
+        voice_track.append((at, speech))
+        at += len(speech) / SR
+    total = at + 0.9
+    mix = np.zeros(int(total * SR) + SR * 4)
+    for start, sig in fx_track + voice_track:
+        i = int(start * SR)
+        mix[i:i + len(sig)] += sig[: len(mix) - i]
+    # « bling » final de la station
+    end, _ = sfx("ding", nprng)
+    i = int((total - 0.8) * SR)
+    mix[i:i + len(end)] += end[: len(mix) - i] * 0.7
+    total += 0.5
+    mix = mix[: int(total * SR)]
+    mix += bed(scene.get("fond", "pop"), total, nprng)
+    raw = tmp / "scene.wav"
+    write_wav(raw, mix / max(1.0, np.abs(mix).max() / 0.95))
+    run("-i", str(raw), "-af", f"afade=t=out:st={total - 0.3:.2f}:d=0.3,loudnorm=I=-14:TP=-1.5",
+        "-ar", str(SR), "-ac", "1", "-b:a", "96k", str(dest))
 
 
 def make_extract(src, dest, start, length):
@@ -134,40 +261,58 @@ def make_extract(src, dest, start, length):
         "-ar", str(SR), "-ac", "2", "-b:a", "128k", str(dest))
 
 
+def pick_scenes(index, scenes, n):
+    """Répartit les scènes à tour de rôle pour que chaque morceau ait des pubs différentes de ses voisins."""
+    return [scenes[(index * n + k) % len(scenes)] for k in range(min(n, len(scenes)))]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--voices", required=True, help="dossier contenant la voix Piper (.onnx + .onnx.json)")
+    ap.add_argument("--voices", help="dossier contenant les voix Piper (.onnx + .onnx.json)")
     ap.add_argument("--only", nargs="*", help="ne refaire que ces morceaux (id)")
+    ap.add_argument("--no-pubs", action="store_true", help="ne pas refaire les annonces")
     args = ap.parse_args()
 
-    from piper import PiperVoice
-
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-    voice = PiperVoice.load(str(Path(args.voices) / f"{cfg['voice']}.onnx"))
-    (OUT / "jingles").mkdir(parents=True, exist_ok=True)
+    pubs = json.loads(PUBS.read_text(encoding="utf-8"))
+    JINGLES.mkdir(parents=True, exist_ok=True)
+    speaker = None if args.no_pubs else Speaker(args.voices)
 
+    manifest = {"station": cfg["station"], "idents": [], "tracks": []}
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        if not args.only:
-            make_jingle(voice, cfg["ident"], OUT / "jingles" / "station.mp3", tmp)
-        manifest = {"station": cfg["station"], "ident": "assets/audio/radio/jingles/station.mp3", "tracks": []}
-        for tr in cfg["tracks"]:
+        for st in pubs["stations"]:
+            dest = JINGLES / f"{st['id']}.mp3"
+            if speaker and not args.only:
+                make_scene(st, "", dest, speaker, random.Random(st["id"]), tmp)
+                print("ok", st["id"])
+            manifest["idents"].append(f"assets/audio/radio/jingles/{st['id']}.mp3")
+
+        for index, tr in enumerate(cfg["tracks"]):
+            todo = not args.only or tr["id"] in args.only
+            names = []
+            for scene in pick_scenes(index, pubs["scenes"], PUBS_PER_TRACK):
+                name = f"{tr['id']}--{scene['id']}.mp3"
+                if speaker and todo:
+                    make_scene(scene, tr["spoken"], JINGLES / name, speaker, random.Random(name), tmp)
+                names.append(f"assets/audio/radio/jingles/{name}")
+            if speaker and todo:
+                print("ok annonces", tr["id"])
+
             if not tr.get("source"):
-                continue  # pas encore de son pour ce morceau
+                continue  # pas encore de son pour ce morceau : annonces prêtes, pas diffusé
             src = Path(tr["source"])
             if not src.is_absolute():
                 src = ROOT / src
             extract = OUT / f"{tr['id']}.mp3"
-            jingle = OUT / "jingles" / f"{tr['id']}.mp3"
-            if not args.only or tr["id"] in args.only:
+            if todo:
                 start = float(tr.get("start", 0))
                 length = float(tr.get("duration", min(30.0, duration(src) - start)))
                 make_extract(src, extract, start, length)
-                make_jingle(voice, cfg["jingle"].format(spoken=tr["spoken"]), jingle, tmp)
-                print("ok", tr["id"])
+                print("ok extrait", tr["id"])
             manifest["tracks"].append({
                 "id": tr["id"],
-                "jingle": f"assets/audio/radio/jingles/{tr['id']}.mp3",
+                "jingles": names,
                 "extract": f"assets/audio/radio/{tr['id']}.mp3",
             })
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
