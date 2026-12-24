@@ -154,6 +154,8 @@ function trackPage(t) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css?v=${assetsVersion}">
   <script src="assets/js/main.js?v=${assetsVersion}" defer></script>
+  <link rel="stylesheet" href="assets/css/radio.css?v=1">
+  <script src="assets/js/radio.js?v=1" defer></script>
 
   <script type="application/ld+json">
 ${jsonld(data)}

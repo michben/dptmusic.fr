@@ -1,0 +1,76 @@
+{
+  "_aide": "Configuration de Radio DPT. « spoken » = comment la voix prononce le titre dans le jingle. « source » = fichier audio (ou vidéo avec le son) d'où vient l'extrait ; vide = morceau pas encore dans la radio. « start » = début de l'extrait en secondes, « duration » = durée (20 à 30 s). Relancer : python3 scripts/radio/build-radio.py --voices <dossier des voix Piper>",
+  "station": "Radio DPT",
+  "voice": "fr_FR-tom-medium",
+  "ident": "Bienvenue sur Radio D P T, la radio officielle de D P T. Que des sons de D P T, en continu, sur D P T music point F R.",
+  "jingle": "Radio D P T ! Tout de suite : « {spoken} ». Disponible sur toutes les plateformes.",
+  "tracks": [
+    {
+      "id": "vingt-horizons",
+      "spoken": "Vingt horizons",
+      "source": ""
+    },
+    {
+      "id": "le-magasin-des-mirages",
+      "spoken": "Le magasin des mirages",
+      "source": ""
+    },
+    {
+      "id": "personne-ne-dort",
+      "spoken": "Personne ne dort",
+      "source": ""
+    },
+    {
+      "id": "sous-la-surface-du-bruit",
+      "spoken": "Sous la surface du bruit",
+      "source": ""
+    },
+    {
+      "id": "ou-est-tu",
+      "spoken": "Où es-tu ?",
+      "source": ""
+    },
+    {
+      "id": "dans-mes-os",
+      "spoken": "Dans mes os",
+      "source": ""
+    },
+    {
+      "id": "je-me-choisis",
+      "spoken": "Je me choisis",
+      "source": ""
+    },
+    {
+      "id": "blcs26",
+      "spoken": "B L C S vingt-six",
+      "source": ""
+    },
+    {
+      "id": "bloc20us26",
+      "spoken": "Blocus vingt-six",
+      "source": ""
+    },
+    {
+      "id": "qui-suis-je",
+      "spoken": "Qui suis-je ?",
+      "source": ""
+    },
+    {
+      "id": "d-t",
+      "spoken": "Dé, Pi, Té",
+      "source": "assets/video/clips/d-t.mp4"
+    },
+    {
+      "id": "le-train-invisible",
+      "spoken": "Le train invisible",
+      "source": ""
+    },
+    {
+      "id": "plus-de-deception",
+      "spoken": "Plus de déception",
+      "source": "/mnt/project-files/uploads/hearth/baf5b702-919d-42e9-ba59-91195cc9c386",
+      "start": 100,
+      "duration": 25
+    }
+  ]
+}

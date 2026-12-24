@@ -1,0 +1,16 @@
+{
+  "station": "Radio DPT",
+  "ident": "assets/audio/radio/jingles/station.mp3",
+  "tracks": [
+    {
+      "id": "d-t",
+      "jingle": "assets/audio/radio/jingles/d-t.mp3",
+      "extract": "assets/audio/radio/d-t.mp3"
+    },
+    {
+      "id": "plus-de-deception",
+      "jingle": "assets/audio/radio/jingles/plus-de-deception.mp3",
+      "extract": "assets/audio/radio/plus-de-deception.mp3"
+    }
+  ]
+}
