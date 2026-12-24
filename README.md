@@ -135,6 +135,22 @@ Chaque morceau peut avoir un mini clip vertical (format TikTok/Reels). Sur la pa
 - Le lien est dans le champ `clip` de `assets/data/tracks.json`, modifiable dans l’admin (champ « Mini clip vidéo »). Vide = pas de bouton.
 - Pour réduire une nouvelle vidéo : `ffmpeg -i clip.mp4 -vf scale=540:960 -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart assets/video/clips/mon-id.mp4`
 
+## Radio DPT (radio en boucle sur le site)
+
+Un bouton **« Écouter la radio »** flotte en bas à droite de toutes les pages publiques. Au clic, la radio joue en continu, comme une vraie radio : le jingle de la station, puis pour chaque morceau un **jingle « pub »** qui l’annonce (« Radio DPT ! Tout de suite : … Disponible sur toutes les plateformes. ») suivi d’un **extrait de 20 à 30 secondes**, dans un ordre mélangé. Le jingle de la station revient tous les 4 morceaux. Le lecteur affiche la pochette, le titre et un lien « Écouter en entier », se met en pause quand un mini clip démarre, et reprend sur la page suivante quand le visiteur navigue (si le navigateur le refuse, il propose « Reprendre la radio »).
+
+> Les navigateurs interdisent de lancer du son sans un clic du visiteur : la radio ne peut pas démarrer toute seule à l’arrivée sur le site.
+
+| Fichier | Rôle |
+| --- | --- |
+| `assets/data/radio.json` | Liste des morceaux diffusés (fabriquée par le script) |
+| `assets/audio/radio/<id>.mp3` | Extraits |
+| `assets/audio/radio/jingles/` | Jingles (`station.mp3` + un par morceau) |
+| `scripts/radio/radio-config.json` | Textes des jingles, prononciation des titres, fichier source et début de chaque extrait |
+| `scripts/radio/build-radio.py` | Fabrique extraits, jingles et `radio.json` (ffmpeg + voix de synthèse Piper `fr_FR-tom-medium`) |
+
+Seuls les morceaux qui ont un son dans `radio-config.json` (`source`) passent à la radio. Les mini clips du site sont muets : pour ajouter un morceau, il faut son MP3.
+
 ## Ajouter un nouveau morceau à la main
 
 L’espace admin ci-dessus est la méthode la plus simple. Pour le faire directement dans les fichiers :

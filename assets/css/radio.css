@@ -1,0 +1,171 @@
+/* Radio DPT — lecteur flottant en bas de l'écran (voir assets/js/radio.js). */
+
+.radio {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* Bouton « Écouter la radio » */
+.radio-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem 1.1rem .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(20, 20, 24, .92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  font: 600 .92rem/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  transition: transform .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+.radio-launch:hover { transform: translateY(-2px); border-color: var(--accent); }
+.radio-launch:focus-visible,
+.radio-btn:focus-visible,
+.radio-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Point rouge « en direct » */
+.radio-live {
+  position: relative;
+  width: .6rem;
+  height: .6rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.radio-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: radio-pulse 1.8s ease-out infinite;
+}
+@keyframes radio-pulse {
+  from { transform: scale(1); opacity: .7; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* Lecteur ouvert */
+.radio-panel {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: .85rem;
+  width: min(390px, calc(100vw - 2rem));
+  padding: .7rem .75rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(20, 20, 24, .95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.radio.is-open .radio-panel { display: flex; animation: radio-in .3s var(--ease); }
+.radio.is-open .radio-launch { display: none; }
+@keyframes radio-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.radio-cover {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--bg-raised);
+}
+.radio-cover.is-logo { object-fit: contain; padding: 9px; }
+.radio.is-playing .radio-cover { animation: radio-beat 0.93s ease-in-out infinite alternate; }
+@keyframes radio-beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.radio-info { min-width: 0; flex: 1; display: grid; gap: .2rem; }
+.radio-onair {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--accent);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.radio:not(.is-playing) .radio-onair .radio-live::after { animation: none; }
+.radio-title {
+  overflow: hidden;
+  font: 800 1rem/1.2 var(--font-display);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.radio-link {
+  justify-self: start;
+  color: var(--text-muted);
+  font-size: .78rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.radio-link:hover { color: var(--text); }
+
+.radio-actions { display: flex; gap: .3rem; flex: none; }
+.radio-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--text);
+  cursor: pointer;
+  transition: background .2s var(--ease);
+}
+.radio-btn:hover { background: var(--line); }
+.radio-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.radio-toggle { background: var(--accent); color: var(--on-accent); }
+.radio-toggle:hover { background: var(--accent-hover); }
+.radio-close { width: 30px; height: 30px; background: transparent; color: var(--text-muted); }
+.radio-close svg { width: 15px; height: 15px; }
+
+.radio-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--line);
+}
+.radio-bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s linear;
+}
+
+@media (max-width: 560px) {
+  .radio { right: .75rem; bottom: .75rem; left: auto; }
+  .radio.is-open { left: .75rem; }
+  .radio-panel { width: 100%; }
+  .radio-launch { padding: .65rem 1rem .65rem .85rem; font-size: .88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-live::after,
+  .radio.is-playing .radio-cover,
+  .radio.is-open .radio-panel { animation: none; }
+}
