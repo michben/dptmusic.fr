@@ -1,15 +1,27 @@
 {
   "station": "Radio DPT",
-  "ident": "assets/audio/radio/jingles/station.mp3",
+  "idents": [
+    "assets/audio/radio/jingles/station-accueil.mp3",
+    "assets/audio/radio/jingles/station-bande-annonce.mp3",
+    "assets/audio/radio/jingles/station-auditeur.mp3"
+  ],
   "tracks": [
     {
       "id": "d-t",
-      "jingle": "assets/audio/radio/jingles/d-t.mp3",
+      "jingles": [
+        "assets/audio/radio/jingles/d-t--teleachat.mp3",
+        "assets/audio/radio/jingles/d-t--flash-info.mp3",
+        "assets/audio/radio/jingles/d-t--appel-auditeur.mp3"
+      ],
       "extract": "assets/audio/radio/d-t.mp3"
     },
     {
       "id": "plus-de-deception",
-      "jingle": "assets/audio/radio/jingles/plus-de-deception.mp3",
+      "jingles": [
+        "assets/audio/radio/jingles/plus-de-deception--meteo.mp3",
+        "assets/audio/radio/jingles/plus-de-deception--bande-annonce.mp3",
+        "assets/audio/radio/jingles/plus-de-deception--teleachat.mp3"
+      ],
       "extract": "assets/audio/radio/plus-de-deception.mp3"
     }
   ]

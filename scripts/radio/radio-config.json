@@ -1,10 +1,12 @@
 {
-  "_aide": "Configuration de Radio DPT. « spoken » = comment la voix prononce le titre dans le jingle. « source » = fichier audio (ou vidéo avec le son) d'où vient l'extrait ; vide = morceau pas encore dans la radio. « start » = début de l'extrait en secondes, « duration » = durée (20 à 30 s). Relancer : python3 scripts/radio/build-radio.py --voices <dossier des voix Piper>",
+  "_aide": "Configuration de Radio DPT. « spoken » = comment les voix prononcent le titre dans les annonces (les annonces elles-mêmes sont dans radio-pubs.json). « source » = fichier audio (ou vidéo avec le son) d'où vient l'extrait ; vide = morceau pas encore diffusé (ses annonces sont déjà prêtes). « start » = début de l'extrait en secondes, « duration » = durée (20 à 30 s). Relancer : python3 scripts/radio/build-radio.py --voices <dossier des voix Piper>",
   "station": "Radio DPT",
-  "voice": "fr_FR-tom-medium",
-  "ident": "Bienvenue sur Radio D P T, la radio officielle de D P T. Que des sons de D P T, en continu, sur D P T music point F R.",
-  "jingle": "Radio D P T ! Tout de suite : « {spoken} ». Disponible sur toutes les plateformes.",
   "tracks": [
+    {
+      "id": "100",
+      "spoken": "Cent euros",
+      "source": ""
+    },
     {
       "id": "vingt-horizons",
       "spoken": "Vingt horizons",

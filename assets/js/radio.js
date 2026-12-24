@@ -1,7 +1,8 @@
 /* Radio DPT — lecteur « radio » en boucle (pas besoin d'y toucher).
  *
- * Joue en continu : jingle de la station, puis pour chaque morceau un jingle
- * « pub » qui l'annonce et un extrait de 20 à 30 secondes, dans un ordre mélangé.
+ * Joue en continu : une annonce de la station, puis pour chaque morceau une pub
+ * mise en scène qui l'annonce (une différente à chaque passage) et un extrait
+ * de 20 à 30 secondes, dans un ordre mélangé.
  * Les fichiers et la liste viennent de assets/data/radio.json (fabriqué par
  * scripts/radio/build-radio.py) ; titres, pochettes et liens viennent de
  * assets/data/tracks.json.
@@ -19,7 +20,7 @@
 
   var state = load() || {};
   var tracks = [];   // morceaux jouables, enrichis avec tracks.json
-  var ident = "";
+  var idents = []; // annonces de la station
   var audio = new Audio();
   audio.preload = "auto";
   var preloader = new Audio();
@@ -34,7 +35,7 @@
     try {
       sessionStorage.setItem(STORE, JSON.stringify({
         on: playing, order: state.order, pos: state.pos, step: state.step,
-        count: state.count, time: audio.currentTime || 0, muted: audio.muted
+        count: state.count, cycle: state.cycle, seed: state.seed, time: audio.currentTime || 0, muted: audio.muted
       }));
     } catch (e) { /* stockage indisponible : la radio repartira du début */ }
   }
@@ -52,9 +53,17 @@
   /* --- Programme : ident → (jingle → extrait) × N → ident … -------------- */
 
   function current() {
-    if (state.step === "ident") return { kind: "ident", src: ident, track: null };
-    var tr = tracks[state.order[state.pos]];
-    return { kind: state.step, src: state.step === "jingle" ? tr.jingle : tr.extract, track: tr };
+    // Le choix de l'annonce tourne à chaque passage, à partir d'un point de départ
+    // tiré au hasard pour chaque visiteur : jamais deux fois la même d'affilée.
+    var seed = state.seed || 0;
+    if (state.step === "ident") {
+      return { kind: "ident", src: idents[(seed + Math.floor((state.count || 0) / IDENT_EVERY)) % idents.length], track: null };
+    }
+    var i = state.order[state.pos];
+    var tr = tracks[i];
+    var src = tr.extract;
+    if (state.step === "jingle") src = tr.jingles[(seed + (state.cycle || 0) + i) % tr.jingles.length];
+    return { kind: state.step, src: src, track: tr };
   }
 
   function advance() {
@@ -71,16 +80,17 @@
         // évite de rejouer deux fois de suite le même morceau
         if (state.order.length > 1 && state.order[0] === last) state.order.push(state.order.shift());
         state.pos = 0;
+        state.cycle = (state.cycle || 0) + 1;
       }
-      state.step = ident && state.count % IDENT_EVERY === 0 ? "ident" : "jingle";
+      state.step = idents.length && state.count % IDENT_EVERY === 0 ? "ident" : "jingle";
     }
   }
 
   function nextSrc() {
-    var saved = { pos: state.pos, step: state.step, count: state.count, order: state.order.slice() };
+    var saved = { pos: state.pos, step: state.step, count: state.count, cycle: state.cycle, order: state.order.slice() };
     advance();
     var src = current().src;
-    state.pos = saved.pos; state.step = saved.step; state.count = saved.count; state.order = saved.order;
+    state.pos = saved.pos; state.step = saved.step; state.count = saved.count; state.cycle = saved.cycle; state.order = saved.order;
     return src;
   }
 
@@ -271,17 +281,20 @@
     var radio = res[0], all = res[1] || [];
     var byId = {};
     all.forEach(function (t) { byId[t.id] = t; });
-    tracks = (radio.tracks || []).filter(function (r) { return byId[r.id] && r.extract; }).map(function (r) {
+    tracks = (radio.tracks || []).filter(function (r) {
+      return byId[r.id] && r.extract && r.jingles && r.jingles.length;
+    }).map(function (r) {
       var t = byId[r.id];
-      return { id: r.id, jingle: r.jingle, extract: r.extract, title: t.title, artist: t.artist,
+      return { id: r.id, jingles: r.jingles, extract: r.extract, title: t.title, artist: t.artist,
                cover: t.cover, mainLink: t.mainLink };
     });
     if (!tracks.length) return; // rien à diffuser : pas de bouton
-    ident = radio.ident || "";
+    idents = radio.idents || [];
 
     var valid = state.order && state.order.length === tracks.length && state.pos < tracks.length;
     if (!valid) {
-      state = { order: shuffle(tracks.length), pos: 0, step: ident ? "ident" : "jingle", count: 0 };
+      state = { order: shuffle(tracks.length), pos: 0, step: idents.length ? "ident" : "jingle", count: 0, cycle: 0,
+                seed: Math.floor(Math.random() * 1000) };
     } else {
       state.wasOn = state.on;
       if (state.on) state.resumeAt = state.time;
