@@ -14,22 +14,22 @@
     "x": "",
     "facebook": ""
   },
-  "_aide_images": "Photo officielle, logo, photo de la page « À propos » (vide = photo officielle) et icône du site. L'admin remplace les fichiers et ajoute ?v=… pour que les visiteurs voient tout de suite la nouvelle image.",
+  "_aide_images": "Photo officielle, logo, photo de la page « À propos » (vide = photo officielle) et icône du site. L'admin remplace les fichiers et ajoute ?v=… pour que les visiteurs voient tout de suite la nouvelle image.",
   "images": {
     "artist": "assets/img/artist.jpg?v=mvpef2cf",
     "logo": "assets/img/logo.png",
     "about": "assets/img/about.jpg?v=mvpefajn",
     "icon": ""
   },
-  "_aide_about": "Textes de la page « À propos ». Laissez une ligne vide entre deux paragraphes : chaque paragraphe s'affiche séparément. Un texte vide masque le bloc.",
+  "_aide_about": "Textes de la page « À propos ». Laissez une ligne vide entre deux paragraphes : chaque paragraphe s'affiche séparément. Un texte vide masque le bloc.",
   "about": {
-    "intro": "",
-    "bio": "",
+    "intro": "DPT, aussi écrit DπT, est le projet musical de michben.",
+    "bio": "Tout commence le 11 octobre 2026 avec un premier single qui porte le nom du projet : « DπT ».\n\nTreize autres titres suivent avant la fin de l’année, de « Plus de Déception » à « Je Me Choisis », de « Personne Ne Dort » à « 100€ ».\n\nTous les titres sont à écouter sur ce site, avec leurs liens officiels, une radio et des votes ouverts au public.",
     "universe": "",
     "influences": "",
     "quote": ""
   },
-  "_aide_legal": "Textes de la page « Mentions légales ». Un texte vide masque le bloc.",
+  "_aide_legal": "Textes de la page « Mentions légales ». Un texte vide masque le bloc.",
   "legal": {
     "publisher": "",
     "manager": "",
