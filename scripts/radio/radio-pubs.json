@@ -1,5 +1,5 @@
 {
-  "_aide": "Les annonces « pub » de Radio DPT. Chaque scène est une petite pub mise en scène. {titre} = le titre du morceau tel qu'il est prononcé (champ « spoken » de radio-config.json). role : homme, femme, auditeur (voix tirée au hasard), ou une voix précise. fx : normal, grave (voix de bande-annonce), rapide (mentions légales), telephone, echo, murmure, aigu, stade. sfx (avant la réplique) : boum, swoosh, sonnerie, bip-info, caisse, foule, ding, decroche. pause = silence en secondes avant la réplique. fond : musique sous la scène (pop, bande-annonce, teleachat, info, aucun).",
+  "_aide": "Les annonces « pub » de Radio DPT. Chaque scène est une petite pub mise en scène. {titre} = le titre du morceau tel qu'il est prononcé (champ « spoken » de radio-config.json). role : homme, femme, auditeur (voix tirée au hasard), ou une voix précise. fx : normal, grave (voix de bande-annonce), rapide (mentions légales), telephone, echo, murmure, aigu, stade. sfx (avant la réplique) : boum, swoosh, sonnerie, bip-info, caisse, foule, ding, decroche, gare, coeur, laser. pause = silence en secondes avant la réplique. fond : musique sous la scène (pop, bande-annonce, teleachat, info, suspense, nature, aucun).",
   "stations": [
     {
       "id": "station-accueil",
@@ -27,6 +27,33 @@
         { "role": "auditeur", "texte": "Allô ? C'est bien Radio D P T ?", "fx": "telephone", "sfx": "sonnerie" },
         { "role": "femme", "texte": "Oui, vous êtes bien sur Radio D P T, la radio cent pour cent D P T !", "sfx": "decroche", "pause": 0.2 },
         { "role": "auditeur", "texte": "Génial, je reste !", "fx": "telephone", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "station-horloge",
+      "fond": "pop",
+      "lignes": [
+        { "role": "femme", "texte": "Au quatrième top, il sera l'heure d'écouter D P T.", "sfx": "bip-info" },
+        { "role": "homme", "texte": "Et au cinquième top aussi.", "pause": 0.4 },
+        { "role": "homme", "texte": "Radio D P T !", "fx": "echo", "sfx": "ding", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "station-voisin",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "auditeur", "texte": "Vous pouvez baisser un peu ? Il est tard !", "sfx": "boum" },
+        { "role": "femme", "texte": "Désolée, ici on ne sait que monter.", "pause": 0.3 },
+        { "role": "homme", "texte": "Radio D P T. Les voisins nous connaissent par cœur.", "sfx": "ding", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "station-extraterrestre",
+      "fond": "bande-annonce",
+      "lignes": [
+        { "role": "homme", "texte": "Nous venons en paix. Menez-nous à votre radio.", "fx": "grave", "sfx": "laser" },
+        { "role": "femme", "texte": "C'est ici. Radio D P T.", "pause": 0.4 },
+        { "role": "homme", "texte": "Montez le son, Terriens.", "fx": "grave", "sfx": "boum", "pause": 0.3 }
       ]
     }
   ],
@@ -105,6 +132,126 @@
         { "role": "femme", "texte": "La météo de Radio D P T.", "sfx": "swoosh" },
         { "role": "femme", "texte": "Grand soleil sur vos oreilles, avec de fortes chances de refrain.", "pause": 0.2 },
         { "role": "homme", "texte": "Tout de suite : {titre} !", "sfx": "ding", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "gare",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "femme", "texte": "Votre attention, s'il vous plaît.", "sfx": "gare" },
+        { "role": "femme", "texte": "Le train numéro D P T, à destination de {titre}, va entrer en gare.", "pause": 0.2 },
+        { "role": "femme", "texte": "Éloignez-vous de la bordure du quai, et rapprochez-vous de l'enceinte.", "pause": 0.2 },
+        { "role": "homme", "texte": "Attention à la fermeture automatique des oreilles.", "fx": "rapide", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "gps",
+      "fond": "pop",
+      "lignes": [
+        { "role": "femme", "texte": "Dans deux cents mètres, montez le son.", "sfx": "ding" },
+        { "role": "homme", "texte": "Mais je vais au boulot, moi !", "pause": 0.2 },
+        { "role": "femme", "texte": "Recalcul de l'itinéraire.", "pause": 0.3 },
+        { "role": "femme", "texte": "Vous êtes arrivé à destination : {titre}.", "sfx": "ding", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "documentaire",
+      "fond": "nature",
+      "lignes": [
+        { "role": "homme", "texte": "Chut... Regardez... Un auditeur sauvage.", "fx": "murmure" },
+        { "role": "homme", "texte": "Il hoche la tête. C'est un signe qui ne trompe pas.", "fx": "murmure", "pause": 0.4 },
+        { "role": "homme", "texte": "Il vient de reconnaître {titre}.", "fx": "murmure", "pause": 0.3 },
+        { "role": "auditeur", "texte": "Eh ! Vous faites quoi dans mon salon ?", "fx": "stade", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "recette",
+      "fond": "teleachat",
+      "lignes": [
+        { "role": "femme", "texte": "Aujourd'hui, on cuisine un tube !", "sfx": "ding" },
+        { "role": "femme", "texte": "Une grosse louche de basse, une pincée de voix, et on laisse mijoter à feu vif.", "pause": 0.15 },
+        { "role": "homme", "texte": "Et ça donne quoi, chef ?", "pause": 0.15 },
+        { "role": "femme", "texte": "{titre} ! Servez très fort.", "sfx": "caisse", "pause": 0.15 }
+      ]
+    },
+    {
+      "id": "enquete",
+      "fond": "suspense",
+      "lignes": [
+        { "role": "homme", "texte": "Où étiez-vous hier soir, à vingt-deux heures ?", "fx": "grave" },
+        { "role": "auditeur", "texte": "Chez moi... j'écoutais de la musique.", "pause": 0.3 },
+        { "role": "homme", "texte": "Quelle musique ?", "fx": "grave", "pause": 0.3 },
+        { "role": "auditeur", "texte": "D'accord, j'avoue tout ! C'était {titre} ! En boucle !", "fx": "aigu", "pause": 0.4 }
+      ]
+    },
+    {
+      "id": "avion",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "homme", "texte": "Mesdames et messieurs, ici votre commandant de bord.", "fx": "telephone", "sfx": "ding" },
+        { "role": "homme", "texte": "Nous traversons une zone de fortes basses. Gardez vos écouteurs attachés.", "fx": "telephone", "pause": 0.2 },
+        { "role": "homme", "texte": "Prochaine escale : {titre}.", "fx": "telephone", "pause": 0.2 },
+        { "role": "femme", "texte": "L'équipage vous souhaite une excellente écoute.", "sfx": "ding", "pause": 0.2 }
+      ]
+    },
+    {
+      "id": "docteur",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "auditeur", "texte": "Docteur, j'ai une chanson dans la tête depuis trois jours.", "sfx": "coeur" },
+        { "role": "femme", "texte": "Laissez-moi écouter... Oui. C'est bien {titre}.", "pause": 0.3 },
+        { "role": "auditeur", "texte": "C'est grave ?", "pause": 0.2 },
+        { "role": "femme", "texte": "Non. Mais c'est très contagieux.", "sfx": "coeur", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "meditation",
+      "fond": "nature",
+      "lignes": [
+        { "role": "femme", "texte": "Fermez les yeux. Inspirez...", "fx": "murmure", "sfx": "ding" },
+        { "role": "femme", "texte": "Expirez... Oubliez vos soucis, vos factures, votre voisin...", "fx": "murmure", "pause": 0.7 },
+        { "role": "femme", "texte": "Et maintenant...", "fx": "murmure", "pause": 0.6 },
+        { "role": "homme", "texte": "{titre} !", "fx": "echo", "sfx": "swoosh", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "quiz",
+      "fond": "suspense",
+      "lignes": [
+        { "role": "homme", "texte": "Pour un million de décibels : quel est le prochain morceau ?", "sfx": "swoosh" },
+        { "role": "auditeur", "texte": "Euh... {titre} ?", "pause": 0.5 },
+        { "role": "homme", "texte": "C'est votre dernier mot ?", "pause": 0.3 },
+        { "role": "auditeur", "texte": "Oui !", "pause": 0.2 },
+        { "role": "homme", "texte": "Bonne réponse !", "fx": "echo", "sfx": "ding", "pause": 0.3 }
+      ]
+    },
+    {
+      "id": "match",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "homme", "texte": "Il récupère le son au milieu de terrain, il accélère !", "fx": "rapide", "sfx": "foule" },
+        { "role": "homme", "texte": "Il passe la basse, il passe la batterie, il est tout seul devant l'enceinte !", "fx": "rapide", "pause": 0.05 },
+        { "role": "homme", "texte": "Et c'est... {titre} !", "fx": "normal", "pause": 0.15 },
+        { "role": "homme", "texte": "Quel but !", "fx": "stade", "sfx": "foule", "pause": 0.1 }
+      ]
+    },
+    {
+      "id": "repondeur",
+      "fond": "aucun",
+      "lignes": [
+        { "role": "femme", "texte": "Vous avez un nouveau message.", "fx": "telephone", "sfx": "ding" },
+        { "role": "auditeur", "texte": "Salut, c'est moi. Rappelle pas, j'écoute {titre}.", "fx": "telephone", "pause": 0.4 },
+        { "role": "femme", "texte": "Pour réécouter ce message, montez le son.", "fx": "telephone", "sfx": "ding", "pause": 0.4 }
+      ]
+    },
+    {
+      "id": "espace",
+      "fond": "bande-annonce",
+      "lignes": [
+        { "role": "auditeur", "texte": "Allô la Terre ? Ici la station D P T.", "fx": "telephone", "sfx": "laser" },
+        { "role": "auditeur", "texte": "On capte un signal inconnu. Ça groove énormément.", "fx": "telephone", "pause": 0.2 },
+        { "role": "homme", "texte": "Station D P T, identifiez le signal.", "fx": "telephone", "pause": 0.3 },
+        { "role": "auditeur", "texte": "C'est {titre} ! Je répète : {titre} !", "fx": "telephone", "sfx": "laser", "pause": 0.3 }
       ]
     }
   ]

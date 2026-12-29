@@ -53,8 +53,8 @@
   /* --- Programme : ident → (jingle → extrait) × N → ident … -------------- */
 
   function current() {
-    // Le choix de l'annonce tourne à chaque passage, à partir d'un point de départ
-    // tiré au hasard pour chaque visiteur : jamais deux fois la même d'affilée.
+    // La scène change à chaque morceau diffusé, à partir d'un point de départ tiré
+    // au hasard pour chaque visiteur : on les entend toutes avant d'en réentendre une.
     var seed = state.seed || 0;
     if (state.step === "ident") {
       return { kind: "ident", src: idents[(seed + Math.floor((state.count || 0) / IDENT_EVERY)) % idents.length], track: null };
@@ -62,7 +62,7 @@
     var i = state.order[state.pos];
     var tr = tracks[i];
     var src = tr.extract;
-    if (state.step === "jingle") src = tr.jingles[(seed + (state.cycle || 0) + i) % tr.jingles.length];
+    if (state.step === "jingle") src = tr.jingles[(seed + (state.count || 0)) % tr.jingles.length];
     return { kind: state.step, src: src, track: tr };
   }
 

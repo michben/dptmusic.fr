@@ -137,7 +137,7 @@ Chaque morceau peut avoir un mini clip vertical (format TikTok/Reels). Sur la pa
 
 ## Radio DPT (radio en boucle sur le site)
 
-Un bouton **« Écouter la radio »** flotte en bas à droite de toutes les pages publiques. Au clic, la radio joue en continu, comme une vraie radio : une annonce de la station, puis pour chaque morceau une **pub mise en scène** qui l’annonce, suivie d’un **extrait de 20 à 30 secondes**, dans un ordre mélangé. Chaque morceau a 3 pubs différentes (bande-annonce de film, téléachat, flash info, appel d’auditeur, murmure, notice, ring de boxe, météo) qui tournent à chaque passage, avec plusieurs voix d’hommes et de femmes, des bruitages et une musique de fond. La station a 3 annonces, dont une revient tous les 4 morceaux. Le lecteur affiche la pochette, le titre et un lien « Écouter en entier », se met en pause quand un mini clip démarre, et reprend sur la page suivante quand le visiteur navigue (si le navigateur le refuse, il propose « Reprendre la radio »).
+Un bouton **« Écouter la radio »** flotte en bas à droite de toutes les pages publiques. Au clic, la radio joue en continu, comme une vraie radio : une annonce de la station, puis pour chaque morceau une **pub mise en scène** qui l’annonce, suivie d’un **extrait de 20 à 30 secondes**, dans un ordre mélangé. Il existe 20 scènes (bande-annonce de film, téléachat, flash info, gare, GPS, documentaire animalier, enquête, quiz…), enregistrées pour chaque morceau diffusé ; le lecteur les fait toutes défiler avant d’en répéter une. Plusieurs voix d’hommes et de femmes, des bruitages et une musique de fond. La station a 6 annonces, dont une revient tous les 4 morceaux. Le lecteur affiche la pochette, le titre et un lien « Écouter en entier », se met en pause quand un mini clip démarre, et reprend sur la page suivante quand le visiteur navigue (si le navigateur le refuse, il propose « Reprendre la radio »).
 
 > Les navigateurs interdisent de lancer du son sans un clic du visiteur : la radio ne peut pas démarrer toute seule à l’arrivée sur le site.
 
@@ -150,7 +150,7 @@ Un bouton **« Écouter la radio »** flotte en bas à droite de toutes les page
 | `scripts/radio/radio-pubs.json` | Textes des pubs : répliques, voix, effets, bruitages, musique de fond |
 | `scripts/radio/build-radio.py` | Fabrique extraits, pubs et `radio.json` (ffmpeg + voix de synthèse Piper `tom`, `siwis`, `upmc`) |
 
-Seuls les morceaux qui ont un son dans `radio-config.json` (`source`) passent à la radio. Les mini clips du site sont muets : pour ajouter un morceau, il faut son MP3.
+Seuls les morceaux qui ont un son dans `radio-config.json` (`source`) passent à la radio. Les mini clips du site sont muets : pour ajouter un morceau, il faut son MP3. Après l’ajout d’un morceau ou d’une scène : `python3 scripts/radio/build-radio.py --voices <dossier> --missing`.
 
 ## Ajouter un nouveau morceau à la main
 

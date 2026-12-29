@@ -2,7 +2,7 @@
 """Fabrique les fichiers audio de Radio DPT.
 
 - un extrait de 20 à 30 s par morceau qui a un son (champ « source »)
-- pour chaque morceau, plusieurs annonces « pub » mises en scène, tirées de
+- pour chaque morceau diffusé, toutes les annonces « pub » mises en scène, tirées de
   radio-pubs.json (voix de synthèse variées, bruitages, musique de fond)
 - les annonces de la station
 - le fichier assets/data/radio.json lu par assets/js/radio.js
@@ -14,6 +14,7 @@ fr_FR-tom-medium, fr_FR-siwis-medium, fr_FR-upmc-medium.
 
 Usage : python3 scripts/radio/build-radio.py --voices /dossier/des/voix
         [--only id1 id2]   ne refaire que ces morceaux
+        [--missing]        ne fabriquer que ce qui manque (morceau ou scène ajoutés)
         [--no-pubs]        ne refaire que les extraits et radio.json
 """
 import argparse
@@ -34,7 +35,6 @@ OUT = ROOT / "assets" / "audio" / "radio"
 JINGLES = OUT / "jingles"
 MANIFEST = ROOT / "assets" / "data" / "radio.json"
 SR = 44100
-PUBS_PER_TRACK = 3
 
 # Voix disponibles : (fichier, numéro de locuteur)
 VOICES = {
@@ -128,6 +128,25 @@ def sfx(name, rng):
         crowd *= (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t) ** 2)
         crowd *= np.minimum(1, t / 0.6) * np.minimum(1, (t[-1] - t) / 1.5)
         return crowd * 0.5, 0.7
+    if name == "gare":
+        sig = np.zeros(int(2.2 * SR))
+        for k, f in enumerate((523.25, 783.99, 1046.5, 659.25)):
+            note = tone(f, 1.2, decay=3)
+            i = int(k * 0.3 * SR)
+            sig[i:i + len(note)] += note * 0.25
+        return sig, 1.7
+    if name == "coeur":
+        sig = np.zeros(int(2.0 * SR))
+        t = t_axis(0.2)
+        beat = np.sin(2 * np.pi * (50 + 40 * np.exp(-t * 30)) * t) * np.exp(-t * 16)
+        for at, g in ((0, 1.0), (0.25, 0.7), (0.9, 1.0), (1.15, 0.7)):
+            i = int(at * SR)
+            sig[i:i + len(beat)] += beat * g * 0.9
+        return sig, 1.5
+    if name == "laser":
+        t = t_axis(0.35)
+        zap = np.sin(2 * np.pi * (300 * t + 180 * (1 - np.exp(-t * 12)))) * np.exp(-t * 7) * 0.35
+        return np.concatenate([zap, zap * 0.7]), 0.65
     raise ValueError(f"bruitage inconnu : {name}")
 
 
@@ -160,6 +179,27 @@ def bed(kind, total, rng):
             at += 0.5
         pad = sum(np.sin(2 * np.pi * f * t) for f in (196.0, 246.94, 293.66))
         return (out * 0.15 + pad * 0.03) * fade
+    if kind == "suspense":
+        pulse_t = t_axis(0.25)
+        pulse = np.sin(2 * np.pi * 65.4 * pulse_t) * np.exp(-pulse_t * 12)
+        at = 0.2
+        while at < total - 0.3:
+            i = int(at * SR)
+            out[i:i + len(pulse)] += pulse[: len(out) - i]
+            at += 0.4
+        pad = sum(np.sin(2 * np.pi * f * t) for f in (130.81, 155.56, 185.0))
+        return (out * 0.3 + pad * 0.025) * fade
+    if kind == "nature":
+        wind = lowpass(rng.standard_normal(len(t)), 60) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t))
+        at = 0.6
+        while at < total - 0.4:
+            ct = t_axis(0.12)
+            f0 = rng.uniform(2300, 3400)
+            chirp = np.sin(2 * np.pi * (f0 * ct + 2500 * ct ** 2)) * np.sin(np.pi * ct / 0.12) ** 2
+            i = int(at * SR)
+            out[i:i + len(chirp)] += chirp[: len(out) - i]
+            at += rng.choice([0.18, 0.9, 1.4])
+        return (wind * 0.25 + out * 0.05) * fade
     # pop : nappe + kick doux au tempo 120
     pad = sum(np.sin(2 * np.pi * f * t + p) for f, p in ((220.0, 0), (277.18, 1), (329.63, 2)))
     kt = t_axis(0.18)
@@ -261,16 +301,12 @@ def make_extract(src, dest, start, length):
         "-ar", str(SR), "-ac", "2", "-b:a", "128k", str(dest))
 
 
-def pick_scenes(index, scenes, n):
-    """Répartit les scènes à tour de rôle pour que chaque morceau ait des pubs différentes de ses voisins."""
-    return [scenes[(index * n + k) % len(scenes)] for k in range(min(n, len(scenes)))]
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voices", help="dossier contenant les voix Piper (.onnx + .onnx.json)")
     ap.add_argument("--only", nargs="*", help="ne refaire que ces morceaux (id)")
     ap.add_argument("--no-pubs", action="store_true", help="ne pas refaire les annonces")
+    ap.add_argument("--missing", action="store_true", help="ne fabriquer que les annonces qui n'existent pas encore")
     args = ap.parse_args()
 
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -283,29 +319,30 @@ def main():
         tmp = Path(t)
         for st in pubs["stations"]:
             dest = JINGLES / f"{st['id']}.mp3"
-            if speaker and not args.only:
+            if speaker and not args.only and not (args.missing and dest.exists()):
                 make_scene(st, "", dest, speaker, random.Random(st["id"]), tmp)
                 print("ok", st["id"])
             manifest["idents"].append(f"assets/audio/radio/jingles/{st['id']}.mp3")
 
-        for index, tr in enumerate(cfg["tracks"]):
+        for tr in cfg["tracks"]:
+            if not tr.get("source"):
+                continue  # pas encore de son pour ce morceau : pas diffusé
             todo = not args.only or tr["id"] in args.only
             names = []
-            for scene in pick_scenes(index, pubs["scenes"], PUBS_PER_TRACK):
+            for scene in pubs["scenes"]:
                 name = f"{tr['id']}--{scene['id']}.mp3"
-                if speaker and todo:
+                if speaker and todo and not (args.missing and (JINGLES / name).exists()):
                     make_scene(scene, tr["spoken"], JINGLES / name, speaker, random.Random(name), tmp)
-                names.append(f"assets/audio/radio/jingles/{name}")
+                if (JINGLES / name).exists():
+                    names.append(f"assets/audio/radio/jingles/{name}")
             if speaker and todo:
                 print("ok annonces", tr["id"])
 
-            if not tr.get("source"):
-                continue  # pas encore de son pour ce morceau : annonces prêtes, pas diffusé
             src = Path(tr["source"])
             if not src.is_absolute():
                 src = ROOT / src
             extract = OUT / f"{tr['id']}.mp3"
-            if todo:
+            if todo and not (args.missing and extract.exists()):
                 start = float(tr.get("start", 0))
                 length = float(tr.get("duration", min(30.0, duration(src) - start)))
                 make_extract(src, extract, start, length)
