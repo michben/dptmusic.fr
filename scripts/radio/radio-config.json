@@ -17,17 +17,23 @@
     {
       "id": "le-magasin-des-mirages",
       "spoken": "Le magasin des mirages",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/le-magasin-des-mirages.mp3",
+      "start": 46.8,
+      "duration": 28.6
     },
     {
       "id": "personne-ne-dort",
       "spoken": "Personne ne dort",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/personne-ne-dort.mp3",
+      "start": 78.0,
+      "duration": 27
     },
     {
       "id": "sous-la-surface-du-bruit",
       "spoken": "Sous la surface du bruit",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/sous-la-surface-du-bruit.mp3",
+      "start": 69.1,
+      "duration": 26.6
     },
     {
       "id": "ou-est-tu",
@@ -37,7 +43,9 @@
     {
       "id": "dans-mes-os",
       "spoken": "Dans mes os",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/dans-mes-os.mp3",
+      "start": 51.0,
+      "duration": 23
     },
     {
       "id": "je-me-choisis",
@@ -47,19 +55,23 @@
     {
       "id": "blcs26",
       "spoken": "B L C S vingt-six",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/blcs26.mp3",
+      "start": 50.25,
+      "duration": 25
     },
     {
       "id": "bloc20us26",
       "spoken": "Blocus vingt-six",
-      "source": "/mnt/project-files/uploads/hearth/f89f6a9a-521f-41a5-8bb1-50fcb0268ffd",
-      "start": 25.25,
-      "duration": 25
+      "source": "/mnt/project-files/studio/radio-sources/bloc20us26.mp3",
+      "start": 32.9,
+      "duration": 24.4
     },
     {
       "id": "qui-suis-je",
       "spoken": "Qui suis-je ?",
-      "source": ""
+      "source": "/mnt/project-files/studio/radio-sources/qui-suis-je.mp3",
+      "start": 51.6,
+      "duration": 21.5
     },
     {
       "id": "d-t",
@@ -76,7 +88,7 @@
     {
       "id": "plus-de-deception",
       "spoken": "Plus de déception",
-      "source": "/mnt/project-files/uploads/hearth/baf5b702-919d-42e9-ba59-91195cc9c386",
+      "source": "/mnt/project-files/studio/radio-sources/plus-de-deception.mp3",
       "start": 100,
       "duration": 25
     }
