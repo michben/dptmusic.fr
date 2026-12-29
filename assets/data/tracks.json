@@ -278,6 +278,7 @@
     "type": "Single",
     "cover": "assets/img/covers/plus-de-deception.jpg?v=mvl064bd",
     "mainLink": "https://ditto.fm/plus-de-deception",
+    "clip": "assets/video/clips/plus-de-deception.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/6oV8hFns7s1RfP5ySf4sGG",
       "appleMusic": "",
