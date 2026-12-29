@@ -7,6 +7,7 @@
     "type": "Single",
     "cover": "assets/img/covers/100.jpg?v=mxyrqsnw",
     "mainLink": "https://ditto.fm/100eur",
+    "clip": "assets/video/clips/100.mp4",
     "platforms": {
       "spotify": "https://open.spotify.com/track/5CnyMGbWEEUHnnUbMM6mUh",
       "appleMusic": "",
