@@ -10,6 +10,32 @@
   ],
   "tracks": [
     {
+      "id": "100",
+      "jingles": [
+        "assets/audio/radio/jingles/100--bande-annonce.mp3",
+        "assets/audio/radio/jingles/100--teleachat.mp3",
+        "assets/audio/radio/jingles/100--flash-info.mp3",
+        "assets/audio/radio/jingles/100--appel-auditeur.mp3",
+        "assets/audio/radio/jingles/100--murmure.mp3",
+        "assets/audio/radio/jingles/100--notice.mp3",
+        "assets/audio/radio/jingles/100--ring.mp3",
+        "assets/audio/radio/jingles/100--meteo.mp3",
+        "assets/audio/radio/jingles/100--gare.mp3",
+        "assets/audio/radio/jingles/100--gps.mp3",
+        "assets/audio/radio/jingles/100--documentaire.mp3",
+        "assets/audio/radio/jingles/100--recette.mp3",
+        "assets/audio/radio/jingles/100--enquete.mp3",
+        "assets/audio/radio/jingles/100--avion.mp3",
+        "assets/audio/radio/jingles/100--docteur.mp3",
+        "assets/audio/radio/jingles/100--meditation.mp3",
+        "assets/audio/radio/jingles/100--quiz.mp3",
+        "assets/audio/radio/jingles/100--match.mp3",
+        "assets/audio/radio/jingles/100--repondeur.mp3",
+        "assets/audio/radio/jingles/100--espace.mp3"
+      ],
+      "extract": "assets/audio/radio/100.mp3"
+    },
+    {
       "id": "bloc20us26",
       "jingles": [
         "assets/audio/radio/jingles/bloc20us26--bande-annonce.mp3",
