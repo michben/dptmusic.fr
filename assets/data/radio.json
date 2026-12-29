@@ -7,6 +7,15 @@
   ],
   "tracks": [
     {
+      "id": "bloc20us26",
+      "jingles": [
+        "assets/audio/radio/jingles/bloc20us26--appel-auditeur.mp3",
+        "assets/audio/radio/jingles/bloc20us26--murmure.mp3",
+        "assets/audio/radio/jingles/bloc20us26--notice.mp3"
+      ],
+      "extract": "assets/audio/radio/bloc20us26.mp3"
+    },
+    {
       "id": "d-t",
       "jingles": [
         "assets/audio/radio/jingles/d-t--teleachat.mp3",
