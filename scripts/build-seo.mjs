@@ -151,11 +151,13 @@ function trackPage(t) {
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css?v=${assetsVersion}">
   <script src="assets/js/main.js?v=${assetsVersion}" defer></script>
   <link rel="stylesheet" href="assets/css/radio.css?v=1">
-  <script src="assets/js/radio.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/effets.css?v=1">
+  <script src="assets/js/effets.js?v=1" defer></script>
+  <script src="assets/js/radio.js?v=4" defer></script>
 
   <script type="application/ld+json">
 ${jsonld(data)}

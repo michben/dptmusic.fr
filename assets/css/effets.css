@@ -1,0 +1,284 @@
+/* ==========================================================================
+   DPT — Mise en scène façon manga (voir assets/js/effets.js).
+   À charger après les autres feuilles de style.
+   ========================================================================== */
+
+@property --panneau { syntax: "<color>"; inherits: true; initial-value: #ff4d2e; }
+
+:root {
+  --panneau: #ff4d2e;     /* Couleur du décor ; suit la pochette quand la radio joue */
+  --encre: #0b0b0d;
+  --papier: #f6f2e9;
+  --trait: 3px;
+  transition: --panneau .7s var(--ease);
+}
+
+/* Sur un panneau de couleur, tout s'écrit à l'encre. */
+.scene,
+.page-hero {
+  --text: var(--encre);
+  --text-muted: rgba(11, 11, 13, .82);
+  --accent: var(--encre);
+  --accent-hover: #2a2a31;
+  --on-accent: #fff;
+  --line: var(--encre);
+  --bg-soft: rgba(255, 255, 255, .28);
+  --bg-raised: rgba(255, 255, 255, .28);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--panneau);
+  color: var(--encre);
+}
+.scene :focus-visible,
+.page-hero :focus-visible { outline-color: var(--encre); outline-offset: 4px; }
+
+/* Trame de points, comme sur une page imprimée. */
+.scene::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(11, 11, 13, .55) 1.6px, transparent 2px) 0 0 / 9px 9px;
+  -webkit-mask-image: linear-gradient(200deg, transparent 45%, #000 105%);
+  mask-image: linear-gradient(200deg, transparent 45%, #000 105%);
+  pointer-events: none;
+}
+.scene-lignes { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; pointer-events: none; }
+
+.hero-title,
+.page-title { font-stretch: 125%; font-weight: 900; }
+
+/* --- Accueil ------------------------------------------------------------- */
+.scene.hero { display: block; padding: 0; min-height: max(600px, calc(100svh - var(--header-h))); }
+.scene.hero::before { display: none; }
+
+.scene-grille {
+  display: grid;
+  grid-template: "titre perso" 1fr "infos perso" auto / 1.05fr .95fr;
+  min-height: inherit;
+}
+.scene-titre { grid-area: titre; align-self: end; }
+.scene-infos { grid-area: infos; position: relative; z-index: 4; padding-bottom: clamp(9rem, 27vh, 15rem); }
+.scene-perso { grid-area: perso; }
+
+.scene .hero-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  margin: 0 0 .16em -.04em;
+  font-size: clamp(7rem, 19.5vw, 19rem);
+  line-height: .78;
+  letter-spacing: -.055em;
+  color: #fff;
+}
+.scene .hero-title span {
+  display: block;
+  -webkit-text-stroke: .035em var(--encre);
+  paint-order: stroke fill;
+  text-shadow: .02em .02em 0 var(--encre), .04em .04em 0 var(--encre), .06em .06em 0 var(--encre), .08em .08em 0 var(--encre);
+}
+.scene .hero-tagline { color: var(--encre); font-weight: 600; }
+.scene .hero-actions { margin: 1.5rem 0 1rem; }
+.scene .btn-ghost,
+.page-hero .btn-ghost { border-width: 2px; background: rgba(255, 255, 255, .22); }
+.scene .socials a { border-width: 2px; color: var(--encre); font-weight: 600; }
+
+.scene-figure {
+  position: absolute;
+  z-index: 2;
+  bottom: -1%;
+  right: max(3.6rem, calc(50vw - var(--max) / 2 - 11rem));
+  height: min(93%, 60vw, 820px);
+  aspect-ratio: 960 / 1189;
+}
+.scene-figure img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; -webkit-user-drag: none; }
+.scene-corps { transform-origin: 50% 100%; }
+.scene-tete { transform-origin: 50% 33.8%; }
+.scene-toucher { position: absolute; inset: 0 14% 20%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* Éclair sur les lunettes quand on touche l'avatar. */
+.scene-figure::after {
+  content: "";
+  position: absolute;
+  left: 61%;
+  top: 16%;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: #fff;
+  clip-path: polygon(50% 0, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%, 46% 46%);
+  scale: 0;
+  pointer-events: none;
+}
+.scene-figure.brille::after { animation: brille .55s var(--ease); }
+@keyframes brille { 35% { scale: 1; rotate: 20deg; } to { scale: 0; rotate: 60deg; } }
+
+/* Bulle : c'est le bouton de la radio. */
+.scene-bulle {
+  position: absolute;
+  z-index: 4;
+  left: 73%;
+  top: 6%;
+  width: max-content;
+  max-width: 11.5rem;
+  min-height: 48px;
+  padding: .85rem 1.15rem;
+  border: var(--trait) solid var(--encre);
+  border-radius: 50% / 46%;
+  background: #fff;
+  color: var(--encre);
+  font: 900 1.02rem/1.15 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: scale .2s var(--ease), rotate .2s var(--ease);
+  rotate: 3deg;
+}
+.scene-bulle::before,
+.scene-bulle::after { content: ""; position: absolute; left: 4%; bottom: -13px; width: 30px; height: 26px; background: var(--encre); clip-path: polygon(38% 0, 100% 18%, 0 100%); }
+.scene-bulle::after { left: calc(4% + 5px); bottom: -5px; width: 22px; height: 19px; background: #fff; }
+.scene-bulle:hover { scale: 1.06; rotate: -2deg; }
+
+.scene-ville { position: absolute; z-index: 3; left: 0; bottom: -1px; width: 100%; height: clamp(150px, 27vh, 250px); pointer-events: none; }
+
+.eclat { position: absolute; z-index: 5; width: clamp(150px, 20vw, 230px); height: clamp(110px, 14vw, 160px); translate: -50% -50%; display: grid; place-items: center; pointer-events: none; animation: eclat .9s var(--ease) both; }
+.eclat svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eclat polygon { fill: #ffd23f; stroke: var(--encre); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.eclat span { position: relative; color: #fff; font: 900 clamp(1.35rem, 2.6vw, 2.1rem)/1 var(--font-display); font-stretch: 125%; -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+@keyframes eclat {
+  0% { scale: .2; rotate: calc(var(--biais) - 14deg); opacity: 0; }
+  18% { scale: 1.18; rotate: var(--biais); opacity: 1; }
+  30%, 72% { scale: 1; rotate: var(--biais); opacity: 1; }
+  100% { scale: 1.12; rotate: var(--biais); opacity: 0; }
+}
+
+/* Photo officielle changée depuis l'admin : on l'affiche telle quelle, encadrée. */
+.scene-photo { position: absolute; z-index: 2; right: max(4vw, calc(50vw - var(--max) / 2)); bottom: 20%; width: min(38vw, 460px); border: var(--trait) solid var(--encre); box-shadow: 12px 12px 0 var(--encre); rotate: 2deg; }
+
+@media (max-width: 860px) {
+  .scene.hero { min-height: 0; }
+  .scene-grille { display: block; padding: 0; }
+  /* La partie colorée s'arrête à la ville ; les boutons passent dessous, sur le noir. */
+  .scene-titre { padding: 1.4rem 1.25rem 0; }
+  .scene .hero-title { width: 100%; justify-content: center; margin: 0; font-size: min(35vw, 17rem); }
+  .scene-perso { position: relative; height: min(100vw, 560px); margin-top: -9vw; }
+  .scene-figure { right: auto; left: 50%; bottom: -4%; height: 100%; translate: -50% 0; }
+  .scene-bulle { left: auto; right: -9%; top: 24%; max-width: 8.6rem; padding: .7rem .8rem; font-size: .92rem; }
+  .scene-ville { height: 34%; }
+  .scene-photo { right: 50%; translate: 50% 0; width: min(66vw, 380px); }
+  .scene-infos {
+    --text: #f4f1ea; --text-muted: #a8a49c; --accent: var(--panneau); --accent-hover: var(--panneau); --on-accent: var(--encre); --line: #3a3a44;
+    padding: 1.1rem 1.25rem 2rem;
+    background: var(--encre);
+    color: var(--text);
+  }
+  .scene .scene-infos .hero-tagline,
+  .scene .scene-infos .socials a { color: var(--text); }
+  .scene .hero-actions { margin: 0 0 1rem; }
+  .scene .hero-actions .btn { flex: 1 1 100%; }
+  .scene .scene-infos .btn-ghost { background: transparent; }
+}
+
+/* --- Titres des autres pages --------------------------------------------- */
+.page-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2.25rem, 5vw, 3.5rem); border-bottom: var(--trait) solid var(--encre); }
+.page-hero + .section { padding-top: 3rem !important; }
+.page-hero .page-title { font-size: clamp(2.2rem, 7.6vw, 5.6rem); letter-spacing: -.045em; line-height: .95; overflow-wrap: anywhere; }
+.page-hero .lead { color: var(--encre); font-weight: 500; }
+.page-hero .platforms a { background: rgba(255, 255, 255, .28); border-width: 2px; color: var(--encre); }
+.track-page-cover img { border: var(--trait) solid var(--encre); border-radius: 0; box-shadow: 12px 12px 0 var(--encre); rotate: -2deg; }
+@media (max-width: 759px) { .track-page-cover { max-width: 320px; } }
+
+.track-page-cover { position: relative; }
+.page-hero:has(.track-page)::after { opacity: .35; }
+
+.about-photo { border: var(--trait) solid var(--papier); border-radius: 0; box-shadow: 12px 12px 0 var(--panneau); }
+.contact-card {
+  --text: var(--encre); --text-muted: #57534b; --line: rgba(11, 11, 13, .4); --accent: var(--encre); --accent-hover: #2a2a31; --on-accent: #fff; --bg: #fff;
+  border: 0; border-radius: 0; background: var(--papier); color: var(--encre);
+}
+
+/* --- Cartes : des cases de manga ------------------------------------------ */
+.track-card {
+  --bg-soft: var(--papier);
+  --bg-raised: #fff;
+  --text: var(--encre);
+  --text-muted: #57534b;
+  --line: rgba(11, 11, 13, .28);
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--papier);
+  color: var(--encre);
+  box-shadow: 0 0 0 0 var(--panneau);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease-out, box-shadow .25s var(--ease);
+}
+.track-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); background: var(--papier); box-shadow: 10px 10px 0 0 var(--panneau); }
+.track-card.is-soon { box-shadow: 0 0 0 4px var(--panneau); }
+.track-card .btn-ghost { border: 2px solid var(--encre); }
+.track-card .btn-ghost:hover { background: #fff; border-color: var(--encre); }
+.track-card .platforms a:hover { border-color: var(--encre); }
+.track-title a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; }
+.track-cover { border-bottom: var(--trait) solid var(--encre); }
+
+.apercu-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.apercu-clip.est-pret { opacity: 1; }
+/* Reflet irisé qui suit la souris, comme une carte à collectionner. */
+.track-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .75), rgba(120, 220, 255, .35) 22%, rgba(255, 120, 220, .28) 40%, transparent 62%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.est-survolee .track-cover::after { opacity: 1; }
+
+/* Accueil : les trois dernières sorties occupent toute la largeur. */
+@media (min-width: 861px) { [data-latest] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Les cases se posent quand on fait défiler la page. */
+@supports (animation-timeline: view()) {
+  .track-card, .section-head { animation: pose linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+@keyframes pose { from { opacity: 0; translate: 0 60px; rotate: -2.5deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+
+/* --- Mur de pochettes ----------------------------------------------------- */
+.mur-section { padding: 1rem 0 2.5rem; overflow: hidden; }
+.mur { display: grid; gap: 1rem; width: 106%; margin: 1rem -3% 0; rotate: -2deg; }
+.mur-piste { display: flex; width: max-content; animation: defile 70s linear infinite; }
+.mur-piste.a-rebours { animation-direction: reverse; }
+.mur:hover .mur-piste, .mur:focus-within .mur-piste { animation-play-state: paused; }
+.mur-groupe { display: flex; gap: 1rem; padding-right: 1rem; }
+.mur a { flex: none; width: clamp(140px, 19vw, 240px); transition: translate .25s var(--ease), box-shadow .25s var(--ease); }
+.mur a:hover, .mur a:focus-visible { translate: -5px -5px; box-shadow: 8px 8px 0 var(--panneau); }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* --- Horizon au-dessus du pied de page ------------------------------------ */
+.horizon { position: relative; height: clamp(150px, 24vw, 230px); background: radial-gradient(circle, var(--encre) 1.8px, transparent 2.3px) 0 0 / 9px 9px, var(--panneau); }
+.horizon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 75%); }
+.horizon canvas { position: absolute; inset: 0; width: 100%; height: calc(100% + 1px); }
+.site-footer { border-top: 0; padding-top: 1.5rem; }
+
+/* --- Passage d'une page à l'autre : un coup de sabre ----------------------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: entete; }
+.radio { view-transition-name: radio; }
+.track-page-cover img { view-transition-name: pochette; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: sabre .42s cubic-bezier(.6, 0, .2, 1) both; mix-blend-mode: normal; }
+@keyframes sabre {
+  from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 130% 100%); }
+  to { clip-path: polygon(-30% 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  .mur { overflow-x: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

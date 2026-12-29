@@ -30,13 +30,15 @@
   <!-- Polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
   <link rel="stylesheet" href="assets/css/votes.css?v=8">
-  <script src="assets/js/main.js?v=9" defer></script>
+  <script src="assets/js/main.js?v=10" defer></script>
   <link rel="stylesheet" href="assets/css/radio.css?v=1">
-  <script src="assets/js/radio.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/effets.css?v=1">
+  <script src="assets/js/effets.js?v=1" defer></script>
+  <script src="assets/js/radio.js?v=4" defer></script>
   <script src="assets/js/votes.js?v=8" defer></script>
 
   <!-- Données structurées (artiste, titres) générées par scripts/build-seo.mjs -->
@@ -180,25 +182,33 @@
   </header>
 
   <main id="contenu">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow reveal">Site officiel</span>
-          <h1 class="hero-title reveal">DPT</h1>
+    <!-- Décor animé : voir assets/js/effets.js et assets/css/effets.css.
+         L'avatar découpé (scene-corps, scene-tete) vient de la photo officielle dont la
+         version est notée ci-dessous. Si la photo est changée depuis /admin/, la nouvelle
+         s'affiche encadrée à la place, jusqu'à ce qu'elle soit découpée à son tour. -->
+    <section class="hero scene" data-scene data-avatar-version="mvpef2cf">
+      <canvas class="scene-lignes" aria-hidden="true"></canvas>
+      <div class="container scene-grille">
+        <div class="scene-titre">
+          <h1 class="hero-title" aria-label="DPT"><span aria-hidden="true">D</span><span aria-hidden="true">P</span><span aria-hidden="true">T</span></h1>
+        </div>
+        <div class="scene-perso">
+          <div class="scene-figure">
+            <img class="scene-corps" src="assets/img/scene-corps.webp" alt="DPT, dessiné en géant au-dessus d’une ville la nuit" width="960" height="1189" fetchpriority="high">
+            <img class="scene-tete" src="assets/img/scene-tete.webp" alt="" width="960" height="1189" fetchpriority="high">
+            <button class="scene-toucher" type="button" aria-label="Faire réagir DPT"></button>
+            <button class="scene-bulle" type="button" hidden><span></span></button>
+          </div>
+          <canvas class="scene-ville" aria-hidden="true"></canvas>
+        </div>
+        <div class="scene-infos">
           <!-- SLOGAN : à renseigner dans assets/data/site.json (tagline). Masqué tant qu'il est vide. -->
-          <p class="hero-tagline reveal reveal-2" data-tagline></p>
-          <div class="hero-actions reveal reveal-2">
+          <p class="hero-tagline" data-tagline></p>
+          <div class="hero-actions">
             <a class="btn btn-primary" href="https://ditto.fm/dpt-dpt" data-listen>Écouter la musique</a>
             <a class="btn btn-ghost" href="music.html">Voir la discographie</a>
           </div>
-          <ul class="socials reveal reveal-3" data-socials aria-label="DPT sur les réseaux"></ul>
-        </div>
-        <div class="hero-media reveal reveal-2">
-          <div class="hero-photo">
-            <!-- PHOTO OFFICIELLE : à changer depuis /admin/ (onglet « Images »), ou en remplaçant assets/img/artist.jpg -->
-            <img src="assets/img/artist.jpg" alt="Portrait de l’artiste DPT" width="1200" height="1200" fetchpriority="high" data-artist-photo>
-          </div>
-          <div class="hero-vinyl" aria-hidden="true"><span class="vinyl"></span></div>
+          <ul class="socials" data-socials aria-label="DPT sur les réseaux"></ul>
         </div>
       </div>
     </section>
@@ -229,6 +239,12 @@
         <!-- Affiche automatiquement les 3 premiers morceaux de assets/data/tracks.json -->
         <div class="tracks-grid" data-latest="3" aria-live="polite"></div>
       </div>
+    </section>
+
+    <!-- Toutes les pochettes qui défilent, d'après assets/data/tracks.json. -->
+    <section class="mur-section" aria-labelledby="mur-titre" hidden>
+      <div class="container"><h2 id="mur-titre">Toutes les pochettes</h2></div>
+      <div class="mur" data-mur></div>
     </section>
   </main>
 

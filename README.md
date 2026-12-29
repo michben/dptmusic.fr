@@ -29,6 +29,7 @@ dptmusic.fr/
 ├── assets/
 │   ├── css/style.css       Styles (couleurs en haut du fichier)
 │   ├── js/main.js          Script (pas besoin d’y toucher)
+│   ├── css/effets.css, js/effets.js   Décor manga animé : ville-égaliseur, avatar, pochettes
 │   ├── img/
 │   │   ├── logo.png        Logo (remplaçable depuis /admin/, onglet « Images »)
 │   │   ├── artist.jpg      Photo officielle (remplaçable depuis /admin/ ; sert aussi d’image de partage)

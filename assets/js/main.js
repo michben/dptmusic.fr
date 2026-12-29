@@ -191,6 +191,12 @@
     }
     if (isFilled(images.artist)) {
       $$("[data-artist-photo]").forEach(function (img) { img.src = images.artist; });
+      // Accueil : l'avatar découpé ne vaut que pour la photo dont il est tiré.
+      var scene = $("[data-avatar-version]");
+      if (scene && images.artist.indexOf(scene.getAttribute("data-avatar-version")) === -1 && !$(".scene-photo", scene)) {
+        $$(".scene-corps, .scene-tete, .scene-toucher", scene).forEach(function (n) { n.remove(); });
+        $(".scene-perso", scene).appendChild(el("img", { "class": "scene-photo", src: images.artist, alt: "Portrait de l’artiste DPT" }));
+      }
     }
     // Photo « À propos » : la sienne si elle existe, sinon la photo officielle.
     var about = isFilled(images.about) ? images.about : images.artist;

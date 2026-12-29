@@ -213,6 +213,10 @@
     });
     ui.toggle.addEventListener("click", function () { playing ? pause() : start(); });
     ui.next.addEventListener("click", skip);
+    // La bulle de l'avatar, sur l'accueil, lance ou coupe la radio.
+    document.addEventListener("dpt-radio:basculer", function () {
+      (ui.root.classList.contains("is-open") ? ui.toggle : ui.launch).click();
+    });
     ui.close.addEventListener("click", function () {
       pause();
       ui.root.classList.remove("is-open");
@@ -249,6 +253,10 @@
       ui.title.textContent = "Que des sons de DPT";
       ui.link.hidden = true;
     }
+
+    // Prévient le décor du site (assets/js/effets.js) de ce qui passe à l'antenne.
+    window.dptRadio = { playing: playing, kind: seg.kind, track: tr, src: seg.src, audio: audio };
+    document.dispatchEvent(new CustomEvent("dpt-radio", { detail: window.dptRadio }));
 
     if ("mediaSession" in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = new MediaMetadata({
