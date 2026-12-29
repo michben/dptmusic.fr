@@ -36,6 +36,32 @@
       "extract": "assets/audio/radio/100.mp3"
     },
     {
+      "id": "vingt-horizons",
+      "jingles": [
+        "assets/audio/radio/jingles/vingt-horizons--bande-annonce.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--teleachat.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--flash-info.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--appel-auditeur.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--murmure.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--notice.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--ring.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--meteo.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--gare.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--gps.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--documentaire.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--recette.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--enquete.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--avion.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--docteur.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--meditation.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--quiz.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--match.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--repondeur.mp3",
+        "assets/audio/radio/jingles/vingt-horizons--espace.mp3"
+      ],
+      "extract": "assets/audio/radio/vingt-horizons.mp3"
+    },
+    {
       "id": "le-magasin-des-mirages",
       "jingles": [
         "assets/audio/radio/jingles/le-magasin-des-mirages--bande-annonce.mp3",
@@ -114,6 +140,32 @@
       "extract": "assets/audio/radio/sous-la-surface-du-bruit.mp3"
     },
     {
+      "id": "ou-est-tu",
+      "jingles": [
+        "assets/audio/radio/jingles/ou-est-tu--bande-annonce.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--teleachat.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--flash-info.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--appel-auditeur.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--murmure.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--notice.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--ring.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--meteo.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--gare.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--gps.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--documentaire.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--recette.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--enquete.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--avion.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--docteur.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--meditation.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--quiz.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--match.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--repondeur.mp3",
+        "assets/audio/radio/jingles/ou-est-tu--espace.mp3"
+      ],
+      "extract": "assets/audio/radio/ou-est-tu.mp3"
+    },
+    {
       "id": "dans-mes-os",
       "jingles": [
         "assets/audio/radio/jingles/dans-mes-os--bande-annonce.mp3",
@@ -138,6 +190,32 @@
         "assets/audio/radio/jingles/dans-mes-os--espace.mp3"
       ],
       "extract": "assets/audio/radio/dans-mes-os.mp3"
+    },
+    {
+      "id": "je-me-choisis",
+      "jingles": [
+        "assets/audio/radio/jingles/je-me-choisis--bande-annonce.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--teleachat.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--flash-info.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--appel-auditeur.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--murmure.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--notice.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--ring.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--meteo.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--gare.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--gps.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--documentaire.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--recette.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--enquete.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--avion.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--docteur.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--meditation.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--quiz.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--match.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--repondeur.mp3",
+        "assets/audio/radio/jingles/je-me-choisis--espace.mp3"
+      ],
+      "extract": "assets/audio/radio/je-me-choisis.mp3"
     },
     {
       "id": "blcs26",
