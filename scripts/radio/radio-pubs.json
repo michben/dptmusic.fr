@@ -139,7 +139,7 @@
       "fond": "aucun",
       "lignes": [
         { "role": "femme", "texte": "Votre attention, s'il vous plaît.", "sfx": "gare" },
-        { "role": "femme", "texte": "Le train numéro D P T, à destination de {titre}, va entrer en gare.", "pause": 0.2 },
+        { "role": "femme", "texte": "Le train numéro D P T, direction : {titre}, va entrer en gare.", "pause": 0.2 },
         { "role": "femme", "texte": "Éloignez-vous de la bordure du quai, et rapprochez-vous de l'enceinte.", "pause": 0.2 },
         { "role": "homme", "texte": "Attention à la fermeture automatique des oreilles.", "fx": "rapide", "pause": 0.2 }
       ]
