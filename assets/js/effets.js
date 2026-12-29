@@ -358,7 +358,7 @@
   function bulle() {
     if (!perso || !perso.bulle || !radio) return;
     var texte = "Appuie, je mets le son !";
-    if (radio.playing) texte = radio.kind === "extract" && radio.track ? "Là, c’est « " + radio.track.title + " »" : "Chut, écoute ça…";
+    if (radio.playing) texte = radio.kind === "extract" && radio.track ? "Là, c’est «\u00a0" + radio.track.title + "\u00a0»" : "Chut, écoute ça…";
     else if (radio.audio.currentTime > 0) texte = "On remet le son ?";
     perso.bulle.hidden = false;
     perso.bulle.firstElementChild.textContent = texte;
