@@ -82,7 +82,9 @@
     {
       "id": "d-t",
       "spoken": "Dé, Pi, Té",
-      "source": "assets/video/clips/d-t.mp4"
+      "source": "/mnt/project-files/studio/radio-sources/d-t.mp3",
+      "start": 43.1,
+      "duration": 24.4
     },
     {
       "id": "le-train-invisible",
